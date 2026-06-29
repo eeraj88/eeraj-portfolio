@@ -3,9 +3,19 @@ import { useState } from 'react'
 function ProjectsNew() {
   const [activeFilter, setActiveFilter] = useState('all')
 
-  const filters = ['all', 'React', 'TypeScript', 'Next.js', 'Node.js', 'UI/UX']
+  const filters = ['all', 'React', 'TypeScript', 'Next.js', 'Node.js', 'UI/UX', 'n8n']
 
   const projects = [
+    {
+      id: 0,
+      num: '00',
+      title: 'Promoto – Webinar Promo Automation Engine',
+      desc: 'Vollautomatische Webinar-Promotion-Pipeline: Nutzer gibt ein Briefing ein → n8n-Workflow generiert via Claude AI 3 strategische Angles, LinkedIn-Ad-Copy, E-Mail-Sequenzen und visuelle Creatives → alle Assets landen automatisch in einem Google Drive Ordner → Link erscheint live auf der Website. Stack: React + Vite (Frontend), n8n (Workflow-Orchestrierung), Claude Sonnet (KI-Generierung), Google Drive API (Asset-Lieferung), Upstash Redis (Live-Status-Polling), Vercel (Hosting).',
+      tech: ['React', 'n8n', 'Vite', 'Vercel'],
+      image: '/promoto.png',
+      demo: 'https://promoto-app-ar5p.vercel.app',
+      github: '#'
+    },
     {
       id: 1,
       num: '01',
