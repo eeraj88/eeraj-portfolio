@@ -1,5 +1,15 @@
 const projects = [
   {
+    id: 10,
+    titel: "Promoto – Webinar Promo Automation Engine",
+    beschreibung: "Vollautomatische Webinar-Promotion-Pipeline: Nutzer gibt ein Briefing ein → n8n-Workflow generiert via Claude AI 3 strategische Angles, LinkedIn-Ad-Copy, E-Mail-Sequenzen und visuelle Creatives → alle Assets landen automatisch in einem Google Drive Ordner → Link erscheint live auf der Website. Stack: React + Vite (Frontend), n8n (Workflow-Orchestrierung), Claude Sonnet (KI-Generierung), Google Drive API (Asset-Lieferung), Upstash Redis (Live-Status-Polling), Vercel (Hosting).",
+    technologien: ["React", "Vite", "n8n", "Claude AI", "Google Drive API", "Upstash Redis", "Vercel"],
+    link: "https://promoto-app-ar5p.vercel.app",
+    github: "#",
+    kategorie: ["AI & Automation", "Full-Stack"],
+    bild: "/promoto.png"
+  },
+  {
     id: 8,
     titel: "RAYLEAD Engine",
     beschreibung: "Autonome KI-Lead-Pipeline für B2B-Vertrieb in der Baubranche. Findet Bauprojekte in frühen Planungsphasen über 12 kuratierte Quellen, bewertet und klassifiziert Leads (HOT/WARM/COLD) mit KI-Scoring, reichert HOT-Leads per Deep Research an. Features: Echtzeit-Pipeline-Stream (SSE), Bookmark-System, 24h Tavily-Cache (Credit-Ersparnis ~90%), Procurement-Integration (TED/Open Data), vollständiges Sales-Cockpit.",
