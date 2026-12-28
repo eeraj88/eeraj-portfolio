@@ -12,14 +12,14 @@ const projects = [
   },
   {
     id: 12,
-    titel: "Horrorspiel für den Browser",
-    titelEn: "Browser Horror Game",
-    status: "wip",
-    beschreibung: "Du liegst nachts in einer verlassenen Klinik und kannst dich nur umsehen und einen Knopf drücken. Leute kommen ans Bett, und nicht alle sind Menschen. Wer den Falschen durchlässt, überlebt die Nacht nicht. Läuft im Browser am PC und am Handy, die Geräusche entstehen fast komplett im Code. Aktuell ein spielbarer Prototyp, die Veröffentlichung kommt noch.",
-    beschreibungEn: "You lie in an abandoned clinic at night, and all you can do is look around and press one button. People come to your bed, and not all of them are human. Let the wrong one pass and you won't survive the night. Runs in the browser on desktop and mobile, with almost all sounds generated in code. Currently a playable prototype, release to follow.",
+    titel: "Room 317 – Horrorspiel",
+    titelEn: "Room 317 – Horror Game",
+    beschreibung: "Mitternacht, du liegst im Krankenhausbett und kannst dich nur umsehen und einen Knopf drücken. Leute kommen ans Bett, und nicht alle sind Menschen. Wer den Falschen durchlässt, überlebt die Nacht nicht. Sie dauert etwa 3 Minuten, bis 6 Uhr musst du durchhalten. Kostenlos direkt im Browser spielbar, am besten mit Kopfhörern. Achtung: Es gibt Schreckmomente und laute Geräusche.",
+    beschreibungEn: "Midnight, you lie in a hospital bed, and all you can do is look around and press one button. People come to your bed, and not all of them are human. Let the wrong one pass and you won't survive the night. It takes about 3 minutes, and you have to make it to 6 AM. Free to play in the browser, best with headphones. Warning: contains jump scares and loud sounds.",
     technologien: ["JavaScript", "WebGL", "Web Audio", "Python", "Pixel Art"],
+    link: "https://eeraj88.itch.io/room-317",
     kategorie: ["Game Dev"],
-    bild: "/horrorspiel.jpg"
+    bild: "/room-317.jpg"
   },
   {
     id: 8,
