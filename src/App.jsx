@@ -10,7 +10,6 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollIndikator from './components/ScrollIndikator'
 import PokemonBuddy from './components/PokemonBuddy'
-import AINewsFeed from './components/AINewsFeed'
 import CursorGlow from './components/CursorGlow'
 import { ThemeProvider, useTheme } from './Context/ThemeContext'
 import { LanguageProvider } from './Context/LanguageContext'
@@ -104,7 +103,6 @@ function AppContent() {
         <Footer />
       </div>
 
-      <AINewsFeed />
       <PokemonBuddy />
     </div>
   )

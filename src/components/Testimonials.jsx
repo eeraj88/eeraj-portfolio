@@ -1,6 +1,6 @@
-import { useContext } from 'react'
-import testimonials from '../data/testimonials'
-import { ThemeContext } from '../Context/ThemeContext'
+import { useEffect, useState } from 'react'
+import KommentarFormular from './KommentarFormular'
+import { ladeKommentare } from '../lib/kommentare'
 import { useLanguage } from '../Context/LanguageContext'
 import translationsDe from '../translations/de'
 import translationsEn from '../translations/en'
@@ -18,8 +18,8 @@ const ease = 'cubic-bezier(0.22, 0.61, 0.36, 1)'
 function TestiCard({ t }) {
   return (
     <div style={{
-      flex: '0 0 380px',
-      minHeight: '320px',
+      flex: '0 0 min(380px, 82vw)',
+      minHeight: '260px',
       display: 'flex', flexDirection: 'column',
       background: C.bg2,
       border: `1px solid ${C.cyanBorder}`,
@@ -48,8 +48,8 @@ function TestiCard({ t }) {
       }}>"</div>
 
       {/* Stars */}
-      <div style={{ display: 'flex', gap: '4px', marginBottom: '16px' }}>
-        {[...Array(t.bewertung || 5)].map((_, i) => (
+      <div style={{ display: 'flex', gap: '4px', height: '14px', marginBottom: '16px' }}>
+        {[...Array(t.sterne || 0)].map((_, i) => (
           <svg key={i} width="14" height="14" viewBox="0 0 20 20" fill={C.cyan}>
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
           </svg>
@@ -64,40 +64,25 @@ function TestiCard({ t }) {
         margin: '0 0 20px',
         flex: 1,
         display: '-webkit-box',
-        WebkitLineClamp: 5,
+        WebkitLineClamp: 8,
         WebkitBoxOrient: 'vertical',
         overflow: 'hidden',
+        overflowWrap: 'anywhere',
       }}>
         "{t.text}"
       </blockquote>
 
       {/* Person */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: `1px solid var(--cyan-border)`, paddingTop: '16px' }}>
-        <img
-          src={t.bild}
-          alt={t.name}
-          onError={e => { e.target.src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${t.name}` }}
-          style={{
-            width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover',
-            border: `2px solid ${C.cyanBorder}`,
-            flexShrink: 0,
-          }}
-        />
-        <div>
+        <div aria-hidden="true" style={{
+          width: '42px', height: '42px', borderRadius: '50%', flexShrink: 0,
+          display: 'grid', placeItems: 'center',
+          background: 'var(--cyan-bg-soft)', border: `2px solid ${C.cyanBorder}`,
+          fontFamily: fontDisplay, fontWeight: 600, color: C.cyan,
+        }}>{t.name.trim().charAt(0).toUpperCase()}</div>
+        <div style={{ minWidth: 0 }}>
           <div style={{ fontFamily: fontDisplay, fontSize: '15px', fontWeight: 600, color: C.text0 }}>{t.name}</div>
-          <div style={{ fontFamily: fontMono, fontSize: '11px', color: C.cyan, letterSpacing: '0.04em' }}>{t.rolle}</div>
-        </div>
-        {/* Project tag */}
-        <div style={{ marginLeft: 'auto' }}>
-          <span style={{
-            fontFamily: fontMono, fontSize: '10px', letterSpacing: '0.12em',
-            textTransform: 'uppercase', color: C.text3,
-            padding: '4px 10px', borderRadius: '9999px',
-            border: `1px solid var(--cyan-border)`,
-            whiteSpace: 'nowrap',
-          }}>
-            {t.projekt}
-          </span>
+          {t.woher && <div style={{ fontFamily: fontMono, fontSize: '11px', color: C.cyan, letterSpacing: '0.04em' }}>{t.woher}</div>}
         </div>
       </div>
     </div>
@@ -105,14 +90,15 @@ function TestiCard({ t }) {
 }
 
 function Testimonials() {
-  const { istDunkel } = useContext(ThemeContext)
   const { language } = useLanguage()
   const t = translations[language]
 
-  // Duplicate array for seamless infinite scroll
-  const doubled = [...testimonials, ...testimonials]
-  const half1 = doubled
-  const half2 = [...testimonials.slice(4), ...testimonials, ...testimonials.slice(0, 4)]
+  const [stimmen, setStimmen] = useState([])
+  useEffect(() => ladeKommentare(setStimmen), [])
+
+  // Ab drei Stimmen läuft das Band. Wenige Stimmen werden wiederholt, bis eine Hälfte breit genug ist.
+  const laeuft = stimmen.length >= 3
+  const haelfte = laeuft ? Array.from({ length: Math.ceil(8 / stimmen.length) }, () => stimmen).flat() : stimmen
 
   return (
     <section id="testimonials" style={{
@@ -129,7 +115,7 @@ function Testimonials() {
             textTransform: 'uppercase', color: C.cyan,
           }}>
             <span style={{ width: '24px', height: '1px', background: C.cyan, boxShadow: `0 0 6px ${C.cyanGlow}`, display: 'inline-block' }} />
-            05 — {t.testimonials.title}
+            04 — {t.testimonials.title}
           </span>
           <h2 style={{
             fontFamily: fontDisplay,
@@ -138,7 +124,7 @@ function Testimonials() {
             margin: '16px 0 12px',
             color: 'var(--text-0)',
           }}>
-            {language === 'de' ? 'Kunden' : 'Clients'}<em style={{ fontStyle: 'normal', color: 'var(--cyan)', textShadow: '0 0 24px var(--cyan-glow)' }}>{language === 'de' ? 'stimmen' : 'Reviews'}</em>
+            {t.testimonials.headingPre}<em style={{ fontStyle: 'normal', color: 'var(--cyan)', textShadow: '0 0 24px var(--cyan-glow)' }}>{t.testimonials.headingEm}</em>
           </h2>
           <p style={{ color: 'var(--text-2)', fontSize: '16px' }}>
             {t.testimonials.subtitle}
@@ -146,40 +132,32 @@ function Testimonials() {
         </div>
       </div>
 
-      {/* Marquee stage */}
-      <div style={{
-        position: 'relative',
-        overflow: 'hidden',
-        WebkitMaskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)',
-        maskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)',
-        WebkitTransform: 'translateZ(0)',
-        transform: 'translateZ(0)',
-      }}>
-        {/* Row 1 — left scroll */}
-        <div style={{
-          display: 'flex', gap: '22px',
-          width: 'max-content', padding: '12px 0',
-          animation: 'testiMarquee 70s linear infinite',
-          WebkitTransform: 'translateZ(0)',
-          transform: 'translateZ(0)',
-          willChange: 'transform',
-        }}>
-          {half1.map((t, i) => <TestiCard key={`r1-${i}`} t={t} />)}
+      {stimmen.length > 0 && (
+        <div className="stimmen-buehne">
+          <div className={laeuft ? 'stimmen-band' : 'stimmen-ruhig'} style={laeuft ? { animationDuration: `${haelfte.length * 8}s` } : undefined}>
+            {haelfte.map((s, i) => <TestiCard key={`a${i}`} t={s} />)}
+            {laeuft && haelfte.map((s, i) => <div key={`b${i}`} aria-hidden="true" style={{ display: 'flex' }}><TestiCard t={s} /></div>)}
+          </div>
         </div>
+      )}
 
+      <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3 }}>
+        <KommentarFormular t={t.testimonials.form} onDemo={s => setStimmen(alt => [s, ...alt])} />
       </div>
 
       <style>{`
-        @keyframes testiMarquee {
-          from { transform: translateX(0); }
-          to   { transform: translateX(-50%); }
+        .stimmen-buehne { overflow: hidden; margin-bottom: 40px;
+          -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); }
+        .stimmen-band, .stimmen-ruhig { display: flex; padding: 12px 0; }
+        .stimmen-band { width: max-content; animation: stimmenLauf linear infinite; }
+        .stimmen-band > * { margin-right: 22px; }
+        .stimmen-ruhig { gap: 22px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; padding: 12px 24px; }
+        .stimmen-buehne:hover .stimmen-band { animation-play-state: paused; }
+        @keyframes stimmenLauf { to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+          .stimmen-band { animation: none; } .stimmen-buehne { overflow-x: auto; }
         }
-        @keyframes testiMarqueeR {
-          from { transform: translateX(-50%); }
-          to   { transform: translateX(0); }
-        }
-        /* Pause on hover */
-        div:has(> div[style*="testiMarquee"]):hover > div { animation-play-state: paused !important; }
       `}</style>
     </section>
   )

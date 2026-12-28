@@ -1,71 +1,70 @@
 const projects = [
   {
-    id: 10,
-    titel: "Promoto – Webinar Promo Automation Engine",
-    beschreibung: "Vollautomatische Webinar-Promotion-Pipeline: Nutzer gibt ein Briefing ein → n8n-Workflow generiert via Claude AI 3 strategische Angles, LinkedIn-Ad-Copy, E-Mail-Sequenzen und visuelle Creatives → alle Assets landen automatisch in einem Google Drive Ordner → Link erscheint live auf der Website. Stack: React + Vite (Frontend), n8n (Workflow-Orchestrierung), Claude Sonnet (KI-Generierung), Google Drive API (Asset-Lieferung), Upstash Redis (Live-Status-Polling), Vercel (Hosting).",
-    technologien: ["React", "Vite", "n8n", "Claude AI", "Google Drive API", "Upstash Redis", "Vercel"],
-    link: "https://promoto-app-ar5p.vercel.app",
-    github: "#",
-    kategorie: ["AI & Automation", "Full-Stack"],
-    bild: "/promoto.png"
+    id: 11,
+    titel: "Hidden Word – Multiplayer-Wortspiel mit KI",
+    titelEn: "Hidden Word – Multiplayer Word Game with AI",
+    beschreibung: "Partyspiel für 2 bis 10 Leute, direkt im Browser. Einer kennt das geheime Wort und gibt Hinweise aus einem Wort. Eine KI bewertet jeden Hinweis von 0 bis 100 %, ab 80 % dürfen alle raten. Dazu ein Tageswort, ein Solo-Modus und 14 Sprachen. Idee, Design, Entwicklung und Betrieb kommen von mir.",
+    beschreibungEn: "A party game for 2 to 10 people, right in the browser. One player knows the secret word and gives one-word clues. An AI rates every clue from 0 to 100%, and from 80% everyone may guess. Plus a daily word, a solo mode and 14 languages. Idea, design, development and operations are mine.",
+    technologien: ["Next.js", "Supabase Realtime", "Gemini API", "TypeScript", "Groq", "Tailwind CSS", "Vercel"],
+    link: "https://hiddenword.me",
+    kategorie: ["Game Dev", "AI & Automation", "Full-Stack"],
+    bild: "/hidden-word.jpg"
+  },
+  {
+    id: 12,
+    titel: "Horrorspiel für den Browser",
+    titelEn: "Browser Horror Game",
+    status: "wip",
+    beschreibung: "Du liegst nachts in einer verlassenen Klinik und kannst dich nur umsehen und einen Knopf drücken. Leute kommen ans Bett, und nicht alle sind Menschen. Wer den Falschen durchlässt, überlebt die Nacht nicht. Läuft im Browser am PC und am Handy, die Geräusche entstehen fast komplett im Code. Aktuell ein spielbarer Prototyp, die Veröffentlichung kommt noch.",
+    beschreibungEn: "You lie in an abandoned clinic at night, and all you can do is look around and press one button. People come to your bed, and not all of them are human. Let the wrong one pass and you won't survive the night. Runs in the browser on desktop and mobile, with almost all sounds generated in code. Currently a playable prototype, release to follow.",
+    technologien: ["JavaScript", "WebGL", "Web Audio", "Python", "Pixel Art"],
+    kategorie: ["Game Dev"],
+    bild: "/horrorspiel.jpg"
   },
   {
     id: 8,
     titel: "RAYLEAD Engine",
-    beschreibung: "Autonome KI-Lead-Pipeline für B2B-Vertrieb in der Baubranche. Findet Bauprojekte in frühen Planungsphasen über 12 kuratierte Quellen, bewertet und klassifiziert Leads (HOT/WARM/COLD) mit KI-Scoring, reichert HOT-Leads per Deep Research an. Features: Echtzeit-Pipeline-Stream (SSE), Bookmark-System, 24h Tavily-Cache (Credit-Ersparnis ~90%), Procurement-Integration (TED/Open Data), vollständiges Sales-Cockpit.",
-    technologien: ["Next.js 15", "TypeScript", "Supabase", "Tavily API", "OpenRouter", "Tailwind CSS v4", "Framer Motion", "Vercel"],
+    beschreibung: "Findet Bauprojekte für den B2B-Vertrieb, bevor sie vergeben sind. Die Pipeline durchsucht 12 Quellen, bewertet jeden Treffer mit KI (HOT, WARM, COLD) und recherchiert zu den besten Leads die Ansprechpartner. Der Vertrieb sieht alles in einem Cockpit, live während der Suche.",
+    beschreibungEn: "Finds construction projects for B2B sales before they are awarded. The pipeline searches 12 sources, scores every hit with AI (HOT, WARM, COLD) and researches contacts for the best leads. Sales sees everything in one cockpit, live while the search runs.",
+    technologien: ["Next.js", "TypeScript", "Supabase", "Tavily API", "OpenRouter", "Tailwind CSS", "Vercel"],
     link: "https://lead-engine-beta-roan.vercel.app",
     github: "https://github.com/eeraj88/lead-engine",
     kategorie: ["AI & Automation", "Full-Stack"],
-    bild: "/Raylead.png"
-  },
-  {
-    id: 9,
-    titel: "Eeraj World – Interaktives Portfolio-Spiel",
-    beschreibung: "Vollständiges Pixel-Art Top-Down RPG im Pokemon-Stil als interaktives Portfolio. Spieler steuert Eeraj Jan durch 8 Räume: Kino (Video-Player auf Leinwand), Cockpit (Projekt-Planeten-Overlay), Funkraum (Kontakt-Links & CV-Download), Music Room (spielbares Klavier via Tone.js), Bibliothek (Artwork-Galerie, Anime/Games-Overlays, TikTok-Videos direkt auf in-Game TV), Hall of Fame, News-Kiosk. Features: Custom Pixel-Art Sprites, Smartphone-Overlay für Teleport, multi-scene Transitions, Kollisionssystem, Typewriter-Dialoge.",
-    technologien: ["Phaser.js 3", "JavaScript", "Vite", "Tone.js", "Supabase", "Tiled Map Editor", "Howler.js"],
-    link: "https://eeraj-world.vercel.app/",
-    github: "https://github.com/eeraj88/eeraj-world",
-    kategorie: ["Game Dev", "Frontend"],
-    bild: "/portfolio game.png"
-  },
-  {
-    id: 4,
-    titel: "Wu-Wear Social Media Strategie",
-    beschreibung: "Komplette Social Media Marketing Strategie fuer die Streetwear-Marke Wu-Wear. Inklusive Zielgruppenanalyse, Content-Planung und Kampagnen-Konzept.",
-    technologien: ["Social Media", "Marketing Strategie", "Canva", "Content Planning"],
-    link: "https://www.canva.com/design/DAHA0QYi_qM/K-so9fFSZp113HYVZO9hvQ/view",
-    kategorie: ["Marketing"],
-    bild: "/wu-wear.png"
-  },
-  {
-    id: 5,
-    titel: "Performance Marketing Kampagne",
-    beschreibung: "Strategische Performance Marketing Analyse mit Fokus auf ROI-Optimierung, Zielgruppen-Targeting und datengetriebene Entscheidungsfindung.",
-    technologien: ["Performance Marketing", "Analytics", "Canva", "KPI Tracking"],
-    link: "https://www.canva.com/design/DAGwISguOLQ/ZdTzFgYE5JA5HnyVtVyrGQ/view",
-    kategorie: ["Marketing"],
-    bild: "/performance-marketing.png"
+    bild: "/raylead.jpg"
   },
   {
     id: 6,
     titel: "Voice-to-CRM KI App",
-    beschreibung: "Mobile-First PWA für Außendienstmitarbeiter. Transkribiert Sprachnachrichten via Whisper API, extrahiert strukturierte JSON-Daten per LLM (Groq/Claude) und exportiert diese an CRM-Systeme via Make.com Webhooks.",
-    technologien: ["Next.js", "TypeScript", "Supabase", "Whisper API", "Groq/Llama 3", "Tailwind CSS"],
-    link: "https://voice-to-crm-eerajjn-6530s-projects.vercel.app/",
+    titelEn: "Voice-to-CRM AI App",
+    beschreibung: "Für den Außendienst: Nach dem Termin kurz reinsprechen statt abends Berichte tippen. Die App schreibt mit, zieht Kunde, Stimmung und nächste Schritte heraus und schickt alles ans CRM.",
+    beschreibungEn: "For field sales: talk for a moment after the meeting instead of typing reports at night. The app transcribes, extracts customer, sentiment and next steps, and sends everything to the CRM.",
+    technologien: ["Next.js", "TypeScript", "Whisper", "Supabase", "Groq / Llama 3", "Make", "Tailwind CSS"],
+    link: "https://voice-to-crm-rho.vercel.app",
     github: "https://github.com/eeraj88/voice-to-crm",
     kategorie: ["AI & Automation", "Full-Stack"],
-    bild: "/voice-crm.png"
+    bild: "/voyc.jpg"
   },
   {
-    id: 7,
-    titel: "NovaTech GmbH Landingpage",
-    beschreibung: "AI-powered Unternehmens-Landingpage mit n8n Integration. Features: KI-Chatbot mit RAG (Qdrant + OpenRouter), automatisches Lead-Scoring (0-10), Google Sheets Sync, Premium UI mit Dark Mode.",
-    technologien: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "n8n", "OpenRouter", "Qdrant"],
-    link: "https://novatech-landingpage.vercel.app",
-    github: "https://github.com/eeraj88/novatech-landingpage",
-    kategorie: ["AI & Automation", "Full-Stack"],
-    bild: "/NOVATECH1.jpg"
+    id: 10,
+    titel: "Promoto – Webinar-Promotion automatisch",
+    titelEn: "Promoto – Automated Webinar Promotion",
+    beschreibung: "Ein Briefing rein, ein fertiges Kampagnenpaket raus: drei Marketing-Ansätze, LinkedIn-Anzeigen, E-Mail-Serie und Grafiken. Den Ablauf steuert n8n, die Texte schreibt Claude, und alles landet sortiert in Google Drive.",
+    beschreibungEn: "One briefing in, a complete campaign package out: three marketing angles, LinkedIn ads, an email series and visuals. n8n runs the workflow, Claude writes the copy, and everything lands neatly in Google Drive.",
+    technologien: ["n8n", "Claude", "React", "Google Drive API", "Upstash Redis", "Vite", "Vercel"],
+    link: "https://promoto-app-ar5p.vercel.app",
+    kategorie: ["AI & Automation", "Marketing"],
+    bild: "/promoto.jpg"
+  },
+  {
+    id: 9,
+    titel: "Eeraj World – Portfolio als Spiel",
+    titelEn: "Eeraj World – Portfolio as a Game",
+    beschreibung: "Mein Portfolio als Pixel-Art-Spiel: Du läufst durch ein Raumschiff mit Kino, Cockpit, Bibliothek und einem Musikraum mit spielbarem Klavier. Alle Sprites habe ich selbst erstellt.",
+    beschreibungEn: "My portfolio as a pixel art game: walk through a spaceship with a cinema, a cockpit, a library and a music room with a playable piano. I created all the sprites myself.",
+    technologien: ["Phaser 3", "JavaScript", "Pixel Art", "Tone.js", "Vite", "Supabase", "Tiled"],
+    link: "https://eeraj-world.vercel.app/",
+    kategorie: ["Game Dev"],
+    bild: "/eeraj-world.jpg"
   },
 ]
 

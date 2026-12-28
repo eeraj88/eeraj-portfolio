@@ -9,10 +9,7 @@ const translations = {
   en: translationsEn
 }
 import emailjs from '@emailjs/browser'
-
-const EMAILJS_SERVICE_ID = 'service_tvlk6dj'
-const EMAILJS_TEMPLATE_ID = 'template_ygcl039'
-const EMAILJS_PUBLIC_KEY = 'Mk2_ZRMHb-UvIL-5M'
+import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY } from '../lib/emailjs'
 
 const C = {
   cyan: 'var(--cyan)',

@@ -102,7 +102,7 @@ function Hero() {
                 j--
                 setTimeout(erase, 35)
               } else {
-                const next = (roleIdx + 1) % roles.length
+                const next = (roleIdx + 1) % t.hero.roles.length
                 setCurrentRole(next)
                 setTimeout(() => typeRole(next), 400)
               }
@@ -349,7 +349,7 @@ function Hero() {
                   display: 'inline-block',
                   animation: 'badgeDotPulse 2s ease-in-out infinite',
                 }} />
-                Verfügbar für neue Projekte
+                {language === 'de' ? 'Offen für neue Aufgaben' : 'Open to new roles'}
               </div>
             )}
           </div>
@@ -524,12 +524,12 @@ function Hero() {
                 fontFamily: fontMono,
                 letterSpacing: '0.05em'
               }}>
-                {language === 'de' ? 'SPRACHE_AUSSUCHEN //' : 'LANGUAGE_SELECT //'}
+                {language === 'de' ? 'STAND NOVEMBER 2026' : 'AS OF NOVEMBER 2026, IN GERMAN'}
               </p>
 
               {/* Buttons */}
               <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-                <a href="/lebenslauf-de.pdf" download className="cv-button"
+                <a href="/Eeraj_Jan_CV.pdf" download className="cv-button"
                   style={{
                     flex: 1, padding: '20px 28px',
                     background: 'linear-gradient(135deg, rgba(34,211,238,0.15) 0%, rgba(34,211,238,0.05) 100%)',
@@ -555,43 +555,9 @@ function Hero() {
                     e.currentTarget.style.background = 'linear-gradient(135deg, rgba(34,211,238,0.15) 0%, rgba(34,211,238,0.05) 100%)'
                   }}
                 >
-                  <span style={{ fontSize: '24px' }}>🇩🇪</span>
                   <div>
                     <div style={{ fontSize: '12px', opacity: 0.7, fontWeight: '400' }}>DOWNLOAD</div>
-                    <div>DEUTSCH</div>
-                  </div>
-                </a>
-
-                <a href="/resume-en.pdf" download className="cv-button"
-                  style={{
-                    flex: 1, padding: '20px 28px',
-                    background: 'linear-gradient(135deg, rgba(34,211,238,0.15) 0%, rgba(34,211,238,0.05) 100%)',
-                    color: 'var(--cyan)',
-                    textDecoration: 'none', borderRadius: '12px',
-                    fontWeight: '700', fontFamily: fontDisplay,
-                    fontSize: '16px', letterSpacing: '0.05em',
-                    transition: 'all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1)',
-                    border: '2px solid var(--cyan)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    display: 'flex', alignItems: 'center',
-                    justifyContent: 'center', gap: '10px'
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)'
-                    e.currentTarget.style.boxShadow = '0 8px 32px rgba(34,211,238,0.4)'
-                    e.currentTarget.style.background = 'linear-gradient(135deg, rgba(34,211,238,0.25) 0%, rgba(34,211,238,0.1) 100%)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.transform = 'translateY(0) scale(1)'
-                    e.currentTarget.style.boxShadow = 'none'
-                    e.currentTarget.style.background = 'linear-gradient(135deg, rgba(34,211,238,0.15) 0%, rgba(34,211,238,0.05) 100%)'
-                  }}
-                >
-                  <span style={{ fontSize: '24px' }}>🇬🇧</span>
-                  <div>
-                    <div style={{ fontSize: '12px', opacity: 0.7, fontWeight: '400' }}>DOWNLOAD</div>
-                    <div>ENGLISH</div>
+                    <div>{language === 'de' ? 'Lebenslauf als PDF' : 'Resume as PDF'}</div>
                   </div>
                 </a>
               </div>

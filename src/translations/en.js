@@ -4,12 +4,11 @@ export default {
     ichBin: 'I AM',
     name: 'EERAJ JAN',
     roles: [
-      'Digital Creative.',
-      'Frontend Developer.',
-      'Sales & Consultant.',
+      'Sales & Consulting.',
       'AI Automation.',
-      'Marketing Strategist.',
-      'Problem Solver.'
+      'Web Development.',
+      'Game Developer.',
+      'Lecturer.'
     ],
     roleLabel: '> role: ',
     cta: {
@@ -21,7 +20,7 @@ export default {
     about: 'About',
     skills: 'Skills',
     projekte: 'Projects',
-    referenzen: 'References',
+    referenzen: 'Comments',
     kontakt: 'Contact'
   },
   about: {
@@ -31,11 +30,13 @@ export default {
     subtitle: 'Digital Creative & Frontend Developer',
     intro: 'Passionate developer focused on modern web technologies and AI-driven automation.',
     heading: 'Sales meets Tech.',
-    body1: 'Years as a Sales & Account Manager + Consultant in the automotive industry. Evolved into a digital solutions professional. I speak both languages: Business and Code.',
-    body2: 'Current focus: Web development, UI & UX, Automation and Marketing. With tools like n8n, Make and Tally, I build workflows that solve real business problems.',
-    highlights: ['AI & Automation', 'Frontend Development', 'Digital Marketing', 'B2B Strategy'],
-    statsLabels: ['Projects', 'Skills', 'Years in Sales'],
-    statSub: 'Experience',
+    body1: 'I worked in B2B sales for more than ten years, mostly in automotive and motorsport, with customers such as Skoda Motorsport. After that I went all in on AI, web development and digital marketing.',
+    body2: 'Today I combine both: I know where sales teams get stuck, and I build the solution myself. For example an automated lead search, or an app that turns spoken visit reports into CRM entries.',
+    nowLabel: 'Right now:',
+    now: 'Teaching AI automation and building my own projects.',
+    highlights: ['B2B Sales', 'AI & Automation', 'Web Development', 'Digital Marketing'],
+    statsLabels: ['Own projects', 'Languages in Hidden Word', 'Years in sales'],
+    statSub: '',
   },
   skills: {
     title: 'Skills',
@@ -44,7 +45,7 @@ export default {
     focus: '// Focus',
     headingPre: 'My ',
     headingEm: 'Skills',
-    desc: 'Technologies and tools from my toolkit — from frontend to automation and business.',
+    desc: 'What I work with, from automation and code to sales.',
     chips: {
       multimodalAI: 'Multimodal AI Workflows',
       workflowEng: 'Workflow Engineering',
@@ -52,8 +53,11 @@ export default {
       campaigns: 'Campaigns',
       b2bSales: 'B2B Sales',
       negotiation: 'Negotiation',
-      erpSystems: 'ERP Systems',
+      newBiz: 'New Business',
     },
+    teachCat: 'Training',
+    teachTitle: 'Teaching & Methods',
+    teachChips: ['AI Automation Lecturer', 'Live Classes', 'Course Planning', 'Course Material', 'Scrum Master'],
     categories: {
       ai: 'AI & Workflow',
       frontend: 'Frontend',
@@ -64,9 +68,10 @@ export default {
   projects: {
     title: 'Projects',
     subtitle: 'A selection of my previous work',
-    eyebrow: '04 — Projects',
+    eyebrow: '03 — Projects',
     headingPre: 'My ',
     detailsLink: 'View details',
+    wip: 'In development',
     categoryLabel: 'Category',
     filters: {
       all: 'All',
@@ -76,13 +81,33 @@ export default {
     }
   },
   testimonials: {
-    title: 'References',
-    subtitle: 'What Clients Say'
+    title: 'Comments',
+    headingPre: 'What people ',
+    headingEm: 'say about me',
+    subtitle: 'From colleagues, clients, students and everyone who knows me.',
+    form: {
+      invite: 'Do we know each other? I would love a few words from you.',
+      open: 'Write a comment',
+      close: 'Close',
+      name: 'Your name (first name is fine)',
+      woher: 'How do we know each other? (optional)',
+      stars: 'Stars (optional)',
+      text: 'Your comment',
+      consent: 'My comment may be shown publicly on this page with my name.',
+      send: 'Publish comment',
+      sending: 'Sending...',
+      thanks: 'Thank you! Your comment is now on the page.',
+      errName: 'Please enter your name.',
+      errText: 'Please write at least 10 characters.',
+      errLink: 'Please write your comment without links.',
+      errConsent: 'Please tick the box so your comment can be shown here.',
+      errSend: 'Sending failed. Please try again later.',
+    },
   },
   contact: {
     title: 'Contact',
     subtitle: "Let's Talk",
-    eyebrow: '06 — Contact',
+    eyebrow: '05 — Contact',
     form: {
       name: 'Your Name',
       email: 'Your Email',

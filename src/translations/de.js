@@ -4,12 +4,11 @@ export default {
     ichBin: 'ICH BIN',
     name: 'EERAJ JAN',
     roles: [
-      'Digital Creative.',
-      'Frontend Developer.',
-      'Sales & Consultant.',
-      'AI Automation.',
-      'Marketing Strategist.',
-      'Problem Solver.'
+      'Sales & Consulting.',
+      'KI-Automatisierung.',
+      'Webentwicklung.',
+      'Game Developer.',
+      'Dozent.'
     ],
     roleLabel: '> role: ',
     cta: {
@@ -21,7 +20,7 @@ export default {
     about: 'About',
     skills: 'Skills',
     projekte: 'Projekte',
-    referenzen: 'Referenzen',
+    referenzen: 'Kommentare',
     kontakt: 'Kontakt'
   },
   about: {
@@ -31,11 +30,13 @@ export default {
     subtitle: 'Digital Creative & Frontend Developer',
     intro: 'Ich bin leidenschaftlicher Entwickler mit Fokus auf moderne Web-Technologien und KI-gesteuerte Automatisierung.',
     heading: 'Sales trifft Tech.',
-    body1: 'Jahrelang als Sales & Account Manager + Consultant in der Automotive-Branche. Weiterentwicklung zum Profi für digitale Lösungen. Ich spreche beide Sprachen: Business und Code.',
-    body2: 'Fokus aktuell: Webentwicklung, UI & UX, Automation und Marketing. Mit Tools wie n8n, Make und Tally baue ich Workflows, die echte Business-Probleme lösen.',
-    highlights: ['AI & Automation', 'Frontend Development', 'Digital Marketing', 'B2B Strategie'],
-    statsLabels: ['Projekte', 'Skills', 'Jahre Sales'],
-    statSub: 'Erfahrung',
+    body1: 'Ich habe über zehn Jahre im B2B-Vertrieb gearbeitet, die meiste Zeit im Automotive- und Motorsportbereich, mit Kunden wie Skoda Motorsport. Danach habe ich mich voll in KI, Webentwicklung und digitales Marketing eingearbeitet.',
+    body2: 'Heute verbinde ich beides: Ich weiß, wo es im Vertrieb hakt, und baue die Lösung selbst. Zum Beispiel eine automatische Leadsuche oder eine App, die Besuchsberichte per Sprache ins CRM schreibt.',
+    nowLabel: 'Aktuell:',
+    now: 'Dozent für KI-Automatisierung und Entwicklung eigener Projekte.',
+    highlights: ['B2B-Vertrieb', 'KI & Automatisierung', 'Webentwicklung', 'Digitales Marketing'],
+    statsLabels: ['Eigene Projekte', 'Sprachen in Hidden Word', 'Jahre Vertrieb'],
+    statSub: '',
   },
   skills: {
     title: 'Skills',
@@ -44,7 +45,7 @@ export default {
     focus: '// Schwerpunkt',
     headingPre: 'Meine ',
     headingEm: 'Skills',
-    desc: 'Technologien und Tools aus meinem Werkzeugkasten — von Frontend über Automation bis Business.',
+    desc: 'Womit ich arbeite, von Automatisierung über Code bis Vertrieb.',
     chips: {
       multimodalAI: 'Multimodale KI-Workflows',
       workflowEng: 'Workflow-Engineering',
@@ -52,8 +53,11 @@ export default {
       campaigns: 'Kampagnen',
       b2bSales: 'B2B Vertrieb',
       negotiation: 'Verhandlung',
-      erpSystems: 'ERP Systeme',
+      newBiz: 'Neukundengewinnung',
     },
+    teachCat: 'Training',
+    teachTitle: 'Unterricht & Methoden',
+    teachChips: ['Dozent KI-Automatisierung', 'Live-Unterricht', 'Kursplanung', 'Kursmaterial', 'Scrum Master'],
     categories: {
       ai: 'KI & Workflow',
       frontend: 'Frontend',
@@ -64,9 +68,10 @@ export default {
   projects: {
     title: 'Projekte',
     subtitle: 'Eine Auswahl meiner bisherigen Arbeiten',
-    eyebrow: '04 — Projekte',
+    eyebrow: '03 — Projekte',
     headingPre: 'Meine ',
     detailsLink: 'Details ansehen',
+    wip: 'In Entwicklung',
     categoryLabel: 'Kategorie',
     filters: {
       all: 'Alle',
@@ -76,13 +81,33 @@ export default {
     }
   },
   testimonials: {
-    title: 'Referenzen',
-    subtitle: 'Was Kunden sagen'
+    title: 'Kommentare',
+    headingPre: 'Was andere über mich ',
+    headingEm: 'sagen',
+    subtitle: 'Von Kollegen, Kunden, Kursteilnehmern und allen, die mich kennen.',
+    form: {
+      invite: 'Wir kennen uns? Dann lass mir gern ein paar Worte da.',
+      open: 'Kommentar schreiben',
+      close: 'Schließen',
+      name: 'Dein Name (Vorname reicht)',
+      woher: 'Woher kennen wir uns? (freiwillig)',
+      stars: 'Sterne (freiwillig)',
+      text: 'Dein Kommentar',
+      consent: 'Mein Kommentar darf mit meinem Namen öffentlich auf dieser Seite stehen.',
+      send: 'Kommentar veröffentlichen',
+      sending: 'Wird gesendet...',
+      thanks: 'Danke dir! Dein Kommentar steht jetzt auf der Seite.',
+      errName: 'Bitte gib deinen Namen ein.',
+      errText: 'Bitte schreib mindestens 10 Zeichen.',
+      errLink: 'Bitte schreib den Kommentar ohne Links.',
+      errConsent: 'Bitte setz den Haken, damit dein Kommentar hier stehen darf.',
+      errSend: 'Das Senden hat nicht geklappt. Bitte versuch es später noch einmal.',
+    },
   },
   contact: {
     title: 'Kontakt',
     subtitle: 'Lass uns sprechen',
-    eyebrow: '06 — Kontakt',
+    eyebrow: '05 — Kontakt',
     form: {
       name: 'Dein Name',
       email: 'Deine E-Mail',

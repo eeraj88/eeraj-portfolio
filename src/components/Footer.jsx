@@ -50,7 +50,7 @@ function Footer() {
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: t.nav.projekte, href: '#projects' },
-    { name: 'Testimonials', href: '#testimonials' },
+    { name: t.nav.referenzen, href: '#testimonials' },
     { name: t.nav.kontakt, href: '#contact' },
   ]
 

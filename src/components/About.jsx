@@ -14,13 +14,10 @@ function About() {
   const { language } = useLanguage()
   const t = translations[language]
 
-  // YouTube Video ID
-  const youtubeVideoId = "NGS0H2DRKo8"
-
   const stats = [
-    { value: '5+', label: t.about.statsLabels[0] },
-    { value: '20+', label: t.about.statsLabels[1] },
-    { value: '9+', label: t.about.statsLabels[2] }
+    { value: '10+', label: t.about.statsLabels[0] },
+    { value: '14', label: t.about.statsLabels[1] },
+    { value: '10+', label: t.about.statsLabels[2] }
   ]
 
   const highlights = t.about.highlights
@@ -38,16 +35,9 @@ function About() {
 
         {/* About Grid */}
         <div className="about-grid">
-          {/* Video - NEUES DESIGN mit Cyan Border */}
+          {/* Foto */}
           <div className="about-video reveal">
-            <iframe
-              src={`https://www.youtube.com/embed/${youtubeVideoId}`}
-              title="Eeraj - Ein kreativer Nerd"
-              className="w-full h-full"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            <img src="/Neues Header Bild.jpg" alt="Eeraj Jan" />
           </div>
 
           {/* Body - NEUES DESIGN Styling */}
@@ -57,6 +47,8 @@ function About() {
             <p>{t.about.body1}</p>
 
             <p>{t.about.body2}</p>
+
+            <p className="about-now"><span>{t.about.nowLabel}</span> {t.about.now}</p>
 
             {/* Highlight Tags - NEUES DESIGN */}
             <div className="about-tags">
@@ -173,7 +165,7 @@ function About() {
 
         .about-video {
           width: 100%;
-          aspect-ratio: 9 / 16;
+          aspect-ratio: 4 / 5;
           border-radius: var(--r-lg, 16px);
           overflow: hidden;
           position: relative;
@@ -189,7 +181,7 @@ function About() {
           0%,100% { box-shadow: 0 0 0 1px rgba(34,211,238,0.2), 0 0 24px rgba(34,211,238,0.35), 0 0 60px rgba(34,211,238,0.15), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.55); }
           50%      { box-shadow: 0 0 0 1px rgba(34,211,238,0.3), 0 0 36px rgba(34,211,238,0.5),  0 0 80px rgba(34,211,238,0.22), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.75); }
         }
-        .about-video iframe { width: 100%; height: 100%; border: 0; }
+        .about-video img { width: 100%; height: 100%; object-fit: cover; object-position: 48% center; display: block; }
         .about-video::before {
           content: ""; position: absolute; inset: 0;
           border-radius: var(--r-lg, 16px);
@@ -213,6 +205,11 @@ function About() {
           margin: 0 0 18px;
         }
         .about-body strong { color: var(--cyan); font-weight: 500; }
+
+        .about-body .about-now {
+          border-left: 2px solid var(--cyan); padding: 4px 0 4px 16px; color: var(--text-1);
+        }
+        .about-now span { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 
         .about-tags {
           display: flex; flex-wrap: wrap; gap: 10px;

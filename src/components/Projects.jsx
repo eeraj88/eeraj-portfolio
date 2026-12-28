@@ -41,7 +41,10 @@ function FilterBtn({ label, active, onClick }) {
   )
 }
 
-function ProjectCard({ projekt, idx, onClick, detailsLabel, categoryLabel }) {
+const titelVon = (p, lang) => (lang === 'en' && p.titelEn) || p.titel
+const textVon = (p, lang) => (lang === 'en' && p.beschreibungEn) || p.beschreibung
+
+function ProjectCard({ projekt, onClick, detailsLabel, wipLabel, language }) {
   const [hov, setHov] = useState(false)
   return (
     <div
@@ -75,12 +78,11 @@ function ProjectCard({ projekt, idx, onClick, detailsLabel, categoryLabel }) {
         {projekt.bild ? (
           <img
             src={projekt.bild}
-            alt={projekt.titel}
+            alt={titelVon(projekt, language)}
             style={{
               width: '100%', height: '100%', objectFit: 'cover',
               transform: hov ? 'scale(1.06)' : 'scale(1)',
-              filter: hov ? 'grayscale(0%) brightness(1)' : 'grayscale(20%) brightness(0.85)',
-              transition: `transform 0.6s ${ease}, filter 0.4s`,
+              transition: `transform 0.6s ${ease}`,
             }}
           />
         ) : (
@@ -99,31 +101,30 @@ function ProjectCard({ projekt, idx, onClick, detailsLabel, categoryLabel }) {
           background: 'linear-gradient(180deg, transparent 40%, rgba(5,5,5,0.7) 100%)',
           opacity: hov ? 1 : 0, transition: 'opacity 0.3s',
         }} />
-        {/* Number badge */}
-        <div style={{
-          position: 'absolute', top: '14px', left: '16px',
-          fontFamily: fontMono, fontSize: '11px', letterSpacing: '0.1em',
-          color: C.cyan,
-          background: 'rgba(5,5,5,0.7)',
-          padding: '4px 10px', borderRadius: '9999px',
-          border: `1px solid ${C.cyanBorder}`,
-          zIndex: 2,
-        }}>
-          {String(idx + 1).padStart(2, '0')}
-        </div>
+        {projekt.status === 'wip' && (
+          <div style={{
+            position: 'absolute', top: '14px', right: '16px',
+            fontFamily: fontMono, fontSize: '11px', letterSpacing: '0.06em',
+            color: '#fbbf24', background: 'rgba(5,5,5,0.8)',
+            padding: '4px 10px', borderRadius: '9999px',
+            border: '1px solid rgba(251,191,36,0.5)', zIndex: 2,
+          }}>
+            {wipLabel}
+          </div>
+        )}
       </div>
 
       {/* Body */}
       <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <h3 style={{ fontFamily: fontDisplay, fontSize: '19px', fontWeight: 600, color: C.text0, margin: '0 0 10px', letterSpacing: '-0.01em' }}>
-          {projekt.titel}
+          {titelVon(projekt, language)}
         </h3>
-        <p style={{ fontSize: '14px', color: C.text2, margin: '0 0 18px', lineHeight: 1.6, flex: 1, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-          {projekt.beschreibung}
+        <p style={{ fontSize: '14px', color: C.text2, margin: '0 0 18px', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          {textVon(projekt, language)}
         </p>
 
         {/* Tech chips */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: 'auto', marginBottom: '18px' }}>
           {projekt.technologien.slice(0, 3).map(tech => (
             <span key={tech} style={{
               fontFamily: fontMono, fontSize: '10px', padding: '4px 9px', borderRadius: '9999px',
@@ -209,8 +210,8 @@ function Projects() {
 
         {/* Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }} className="projects-grid">
-          {gefiltert.map((p, i) => (
-            <ProjectCard key={p.id} projekt={p} idx={i} onClick={openProject} detailsLabel={t.projects.detailsLink} categoryLabel={t.projects.categoryLabel} />
+          {gefiltert.map(p => (
+            <ProjectCard key={p.id} projekt={p} onClick={openProject} detailsLabel={t.projects.detailsLink} wipLabel={t.projects.wip} language={language} />
           ))}
         </div>
       </div>
@@ -231,13 +232,16 @@ function Projects() {
             >✕</button>
 
             {aktivesProjekt.bild && (
-              <div style={{ height: '200px', margin: '-32px -32px 24px', borderRadius: '20px 20px 0 0', overflow: 'hidden' }}>
-                <img src={aktivesProjekt.bild} alt={aktivesProjekt.titel} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <div style={{ aspectRatio: '16/10', margin: '-32px -32px 24px', borderRadius: '20px 20px 0 0', overflow: 'hidden' }}>
+                <img src={aktivesProjekt.bild} alt={titelVon(aktivesProjekt, language)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
             )}
 
-            <h3 style={{ fontFamily: fontDisplay, fontSize: '24px', fontWeight: 700, color: C.text0, margin: '0 0 16px' }}>{aktivesProjekt.titel}</h3>
-            <p style={{ color: C.text2, marginBottom: '24px', lineHeight: 1.7 }}>{aktivesProjekt.beschreibung}</p>
+            <h3 style={{ fontFamily: fontDisplay, fontSize: '24px', fontWeight: 700, color: C.text0, margin: '0 0 16px' }}>{titelVon(aktivesProjekt, language)}</h3>
+            <p style={{ color: C.text2, marginBottom: '24px', lineHeight: 1.7 }}>{textVon(aktivesProjekt, language)}</p>
+            {aktivesProjekt.status === 'wip' && (
+              <p style={{ fontFamily: fontMono, fontSize: '12px', color: '#fbbf24', marginBottom: '24px' }}>{t.projects.wip}</p>
+            )}
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
               {aktivesProjekt.technologien.map(tech => (
