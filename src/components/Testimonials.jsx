@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import KommentarFormular from './KommentarFormular'
 import { ladeKommentare } from '../lib/kommentare'
 import { useLanguage } from '../Context/LanguageContext'
@@ -15,7 +15,51 @@ const fontDisplay = "'Space Grotesk', system-ui, sans-serif"
 const fontMono = "'JetBrains Mono', ui-monospace, monospace"
 const ease = 'cubic-bezier(0.22, 0.61, 0.36, 1)'
 
-function TestiCard({ t }) {
+function Person({ t }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: `1px solid var(--cyan-border)`, paddingTop: '16px' }}>
+      <div aria-hidden="true" style={{
+        width: '42px', height: '42px', borderRadius: '50%', flexShrink: 0,
+        display: 'grid', placeItems: 'center',
+        background: 'var(--cyan-bg-soft)', border: `2px solid ${C.cyanBorder}`,
+        fontFamily: fontDisplay, fontWeight: 600, color: C.cyan,
+      }}>{t.name.trim().charAt(0).toUpperCase()}</div>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontFamily: fontDisplay, fontSize: '15px', fontWeight: 600, color: C.text0 }}>{t.name}</div>
+        {t.woher && <div style={{ fontFamily: fontMono, fontSize: '11px', color: C.cyan, letterSpacing: '0.04em' }}>{t.woher}</div>}
+      </div>
+    </div>
+  )
+}
+
+// Zeigt einen langen Kommentar komplett. Esc und Klick daneben schließen das Fenster.
+function GanzerKommentar({ t, closeLabel, onClose }) {
+  const ref = useRef(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return (
+    <dialog ref={ref} className="ganz" aria-label={t.name} onClose={onClose}
+      onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+      <div>
+        <button type="button" className="ganz-zu" onClick={() => ref.current.close()} aria-label={closeLabel}>✕</button>
+        <p>{t.text}</p>
+        <Person t={t} />
+      </div>
+    </dialog>
+  )
+}
+
+function TestiCard({ t, moreLabel, onMehr, kopie }) {
+  // „Mehr lesen“ gibt es nur, wenn der Text wirklich abgeschnitten ist
+  const textRef = useRef(null)
+  const [gekuerzt, setGekuerzt] = useState(false)
+  useEffect(() => {
+    const el = textRef.current
+    const pruefe = () => setGekuerzt(el.scrollHeight > el.clientHeight + 1)
+    const beobachter = new ResizeObserver(pruefe)
+    beobachter.observe(el)
+    return () => beobachter.disconnect()
+  }, [t.text])
+
   return (
     <div style={{
       flex: '0 0 min(380px, 82vw)',
@@ -57,14 +101,13 @@ function TestiCard({ t }) {
       </div>
 
       {/* Quote */}
-      <blockquote style={{
+      <blockquote ref={textRef} style={{
         fontFamily: "'Inter', system-ui, sans-serif",
         fontSize: '14px', lineHeight: 1.7,
         color: C.text1,
-        margin: '0 0 20px',
-        flex: 1,
+        margin: gekuerzt ? '0 0 4px' : '0 0 20px',
         display: '-webkit-box',
-        WebkitLineClamp: 8,
+        WebkitLineClamp: 7,
         WebkitBoxOrient: 'vertical',
         overflow: 'hidden',
         overflowWrap: 'anywhere',
@@ -72,19 +115,11 @@ function TestiCard({ t }) {
         "{t.text}"
       </blockquote>
 
-      {/* Person */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: `1px solid var(--cyan-border)`, paddingTop: '16px' }}>
-        <div aria-hidden="true" style={{
-          width: '42px', height: '42px', borderRadius: '50%', flexShrink: 0,
-          display: 'grid', placeItems: 'center',
-          background: 'var(--cyan-bg-soft)', border: `2px solid ${C.cyanBorder}`,
-          fontFamily: fontDisplay, fontWeight: 600, color: C.cyan,
-        }}>{t.name.trim().charAt(0).toUpperCase()}</div>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontFamily: fontDisplay, fontSize: '15px', fontWeight: 600, color: C.text0 }}>{t.name}</div>
-          {t.woher && <div style={{ fontFamily: fontMono, fontSize: '11px', color: C.cyan, letterSpacing: '0.04em' }}>{t.woher}</div>}
-        </div>
-      </div>
+      {gekuerzt && (
+        <button type="button" className="mehr" tabIndex={kopie ? -1 : undefined} onClick={() => onMehr(t)}>{moreLabel}</button>
+      )}
+
+      <div style={{ marginTop: 'auto' }}><Person t={t} /></div>
     </div>
   )
 }
@@ -94,6 +129,8 @@ function Testimonials() {
   const t = translations[language]
 
   const [stimmen, setStimmen] = useState([])
+  const [ganz, setGanz] = useState(null)
+  const karte = { moreLabel: t.testimonials.more, onMehr: setGanz }
   useEffect(() => ladeKommentare(setStimmen), [])
 
   // Ab drei Stimmen läuft das Band. Wenige Stimmen werden wiederholt, bis eine Hälfte breit genug ist.
@@ -133,20 +170,23 @@ function Testimonials() {
       </div>
 
       {stimmen.length > 0 && (
-        <div className="stimmen-buehne">
+        <div className={laeuft ? 'stimmen-buehne laeuft' : 'stimmen-buehne'}>
           <div className={laeuft ? 'stimmen-band' : 'stimmen-ruhig'} style={laeuft ? { animationDuration: `${haelfte.length * 8}s` } : undefined}>
-            {haelfte.map((s, i) => <TestiCard key={`a${i}`} t={s} />)}
-            {laeuft && haelfte.map((s, i) => <div key={`b${i}`} aria-hidden="true" style={{ display: 'flex' }}><TestiCard t={s} /></div>)}
+            {haelfte.map((s, i) => <TestiCard key={`a${i}`} t={s} {...karte} />)}
+            {laeuft && haelfte.map((s, i) => <div key={`b${i}`} aria-hidden="true" style={{ display: 'flex' }}><TestiCard t={s} {...karte} kopie /></div>)}
           </div>
         </div>
       )}
+
+      {ganz && <GanzerKommentar t={ganz} closeLabel={t.testimonials.close} onClose={() => setGanz(null)} />}
 
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3 }}>
         <KommentarFormular t={t.testimonials.form} onDemo={s => setStimmen(alt => [s, ...alt])} />
       </div>
 
       <style>{`
-        .stimmen-buehne { overflow: hidden; margin-bottom: 40px;
+        .stimmen-buehne { overflow: hidden; margin-bottom: 40px; }
+        .stimmen-buehne.laeuft {
           -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); }
         .stimmen-band, .stimmen-ruhig { display: flex; padding: 12px 0; }
@@ -154,6 +194,15 @@ function Testimonials() {
         .stimmen-band > * { margin-right: 22px; }
         .stimmen-ruhig { gap: 22px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; padding: 12px 24px; }
         .stimmen-buehne:hover .stimmen-band { animation-play-state: paused; }
+        .mehr { align-self: flex-start; min-height: 44px; margin: 0 0 6px -10px; padding: 0 10px; background: none; border: 0; border-radius: 8px; color: var(--cyan); font: 600 13px 'JetBrains Mono', monospace; cursor: pointer; }
+        .mehr:hover { text-decoration: underline; }
+        .mehr:focus-visible, .ganz-zu:focus-visible { outline: 2px solid var(--cyan); }
+        .ganz { width: min(620px, calc(100vw - 32px)); max-height: 85vh; margin: auto; padding: 0; overflow-y: auto; background: var(--bg-1); border: 1px solid var(--cyan-border-strong); border-radius: 20px; }
+        .ganz::backdrop { background: rgba(0,0,0,.8); }
+        .ganz > div { position: relative; padding: 60px 28px 28px; }
+        .ganz p { margin: 0 0 24px; font: 16px/1.75 'Inter', system-ui, sans-serif; color: var(--text-1); white-space: pre-line; overflow-wrap: anywhere; }
+        .ganz-zu { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; background: none; border: 0; border-radius: 10px; color: var(--text-1); font-size: 18px; cursor: pointer; }
+        .stimmen-buehne:focus-within .stimmen-band { animation-play-state: paused; }
         @keyframes stimmenLauf { to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: reduce) {
           .stimmen-band { animation: none; } .stimmen-buehne { overflow-x: auto; }

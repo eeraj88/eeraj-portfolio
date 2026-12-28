@@ -85,6 +85,8 @@ export default {
     headingPre: 'Was andere über mich ',
     headingEm: 'sagen',
     subtitle: 'Von Kollegen, Kunden, Kursteilnehmern und allen, die mich kennen.',
+    more: 'Mehr lesen',
+    close: 'Schließen',
     form: {
       invite: 'Wir kennen uns? Dann lass mir gern ein paar Worte da.',
       open: 'Kommentar schreiben',

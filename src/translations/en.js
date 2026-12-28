@@ -85,6 +85,8 @@ export default {
     headingPre: 'What people ',
     headingEm: 'say about me',
     subtitle: 'From colleagues, clients, students and everyone who knows me.',
+    more: 'Read more',
+    close: 'Close',
     form: {
       invite: 'Do we know each other? I would love a few words from you.',
       open: 'Write a comment',
