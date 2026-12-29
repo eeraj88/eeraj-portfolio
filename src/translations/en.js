@@ -32,6 +32,8 @@ export default {
     heading: 'Sales meets Tech.',
     body1: 'I worked in B2B sales for more than ten years, mostly in automotive and motorsport, with customers such as Skoda Motorsport. After that I went all in on AI, web development and digital marketing.',
     body2: 'Today I combine both: I know where sales teams get stuck, and I build the solution myself. For example an automated lead search, or an app that turns spoken visit reports into CRM entries.',
+    videoLabel: 'Get to know me',
+    videoTitle: 'Play video: Eeraj introduces himself',
     nowLabel: 'Right now:',
     now: 'Teaching AI automation and building my own projects.',
     highlights: ['B2B Sales', 'AI & Automation', 'Web Development', 'Digital Marketing'],

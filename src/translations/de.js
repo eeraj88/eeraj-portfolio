@@ -32,6 +32,8 @@ export default {
     heading: 'Sales trifft Tech.',
     body1: 'Ich habe über zehn Jahre im B2B-Vertrieb gearbeitet, die meiste Zeit im Automotive- und Motorsportbereich, mit Kunden wie Skoda Motorsport. Danach habe ich mich voll in KI, Webentwicklung und digitales Marketing eingearbeitet.',
     body2: 'Heute verbinde ich beides: Ich weiß, wo es im Vertrieb hakt, und baue die Lösung selbst. Zum Beispiel eine automatische Leadsuche oder eine App, die Besuchsberichte per Sprache ins CRM schreibt.',
+    videoLabel: 'Lern mich kennen',
+    videoTitle: 'Video abspielen: Eeraj stellt sich vor',
     nowLabel: 'Aktuell:',
     now: 'Dozent für KI-Automatisierung und Entwicklung eigener Projekte.',
     highlights: ['B2B-Vertrieb', 'KI & Automatisierung', 'Webentwicklung', 'Digitales Marketing'],
