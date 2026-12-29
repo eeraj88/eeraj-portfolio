@@ -4,6 +4,8 @@ import { texte } from './texte'
 import { thema, themen, finde } from './wissen'
 import projekte from '../../data/projects'
 import { zuKarte } from '../../lib/stapel'
+import Figur from './Figur'
+import { DAUER } from './gesten'
 import './avatar.css'
 
 const Roentgen = lazy(() => import('./Roentgen'))
@@ -11,7 +13,7 @@ const Roentgen = lazy(() => import('./Roentgen'))
 const BREITE = 54
 const START = { recruiter: ['warum', 'motorsport', 'wechsel', 'schief'], entwickler: ['raylead', 'knifflig', 'vorgehen', 'bot'] }
 const REIHE = { recruiter: ['profil', 'cv', 'kontakt'], entwickler: ['code', 'kontakt'] }
-const POSEN = ['blinzel', 'schau_l', 'schau_r', 'links', 'rechts', 'rede', 'daumen']
+const GESTEN = ['kratzen', 'denker', 'arme', 'uhr', 'strecken', 'tippen', 'kaffee', 'winken']
 const warte = ms => new Promise(r => setTimeout(r, ms))
 const ruhig = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const heim = () => document.documentElement.clientWidth - BREITE - 24
@@ -33,6 +35,7 @@ export default function Avatar() {
   const [x, setX] = useState(heim)
   const [beamt, setBeamt] = useState(false)
   const [pose, setPose] = useState('idle')
+  const [geste, setGeste] = useState(null)
   const [frage, setFrage] = useState('')
   const [eingabe, setEingabe] = useState('')
   const [vorschlaege, setVorschlaege] = useState(START.recruiter)
@@ -50,9 +53,6 @@ export default function Avatar() {
   const verlauf = useRef([])
   const spricht = getippt < satz.length && ansicht !== 'zu'
 
-  // Bilder vorladen, damit beim Blinzeln nichts flackert
-  useEffect(() => { POSEN.forEach(n => { new Image().src = `/avatar/${n}.webp` }) }, [])
-
   const sprich = useCallback((txt, laut) => {
     setSatz(txt); setGetippt(ruhig() ? txt.length : 0)
     window.speechSynthesis?.cancel()
@@ -69,18 +69,25 @@ export default function Avatar() {
     return () => clearTimeout(id)
   }, [getippt, satz])
 
-  // Steht ruhig da, blinzelt und schaut sich ab und zu um
+  // Blinzelt, schaut sich um und macht alle paar Sekunden eine Geste, nie zweimal dieselbe hintereinander
   useEffect(() => {
     if (ruhig()) return
-    let id
+    let id, zuletzt = '', runde = 0
     const kurz = (p, ms) => { setPose(p); id = setTimeout(() => { setPose('idle'); naechste() }, ms) }
     const naechste = () => {
       id = setTimeout(() => {
+        if (++runde % 3 === 0) {
+          const wahl = GESTEN.filter(n => n !== zuletzt)
+          zuletzt = wahl[Math.floor(Math.random() * wahl.length)]
+          setGeste(zuletzt)
+          id = setTimeout(() => { setGeste(null); naechste() }, DAUER[zuletzt])
+          return
+        }
         const w = Math.random()
-        if (w < 0.6) kurz('blinzel', 140)
+        if (w < 0.55) kurz('blinzel', 140)
         else if (w < 0.8) kurz(Math.random() < 0.6 ? 'schau_l' : 'schau_r', 1100)
-        else kurz(Math.random() < 0.7 ? 'links' : 'rechts', 1900)
-      }, 1800 + Math.random() * 2600)
+        else kurz(Math.random() < 0.7 ? 'links' : 'rechts', 1700)
+      }, 1300 + Math.random() * 1500)
     }
     naechste()
     return () => clearTimeout(id)
@@ -208,7 +215,10 @@ export default function Avatar() {
   }
 
   const daumen = karte === 'profil' || (ansicht === 'tour' && schritt === t.tour.length - 1)
-  const bild = denkt ? 'schau_l' : spricht && Math.floor(getippt / 9) % 2 ? 'rede' : pose !== 'idle' ? pose : daumen ? 'daumen' : 'idle'
+  const gruss = ansicht === 'zu' && satz !== ''
+  // Was er gerade tut, geht vor: nachdenken, grüßen, Daumen hoch. Sonst die zufällige Geste
+  const jetzt = denkt ? 'denker' : gruss || (ansicht === 'chat' && !frage && spricht) ? 'winken' : daumen ? 'daumen' : geste
+  const gesicht = !denkt && spricht && Math.floor(getippt / 9) % 2 ? 'rede' : pose
   const amStart = ansicht === 'chat' && !frage
 
   return (
@@ -265,7 +275,7 @@ export default function Avatar() {
         )}
         <button type="button" className={`ava-figur${beamt ? ' beamt' : ''}`} aria-label={t.oeffnen} aria-expanded={ansicht !== 'zu'} style={{ left: x }}
           onClick={() => ansicht === 'zu' ? chat() : schliessen()}>
-          <img src={`/avatar/${bild}.webp`} alt="" className="ava-atmet" draggable="false" />
+          <Figur geste={jetzt} gesicht={gesicht} seite={pose} />
         </button>
       </div>
     </>

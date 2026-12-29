@@ -29,11 +29,10 @@ export default function Video() {
             />
           ) : (
             <button type="button" className="about-play" onClick={() => setVideoAn(true)} aria-label={t.videoTitle}>
-              <img src="/Neues Header Bild.jpg" alt="" />
+              <img src="/video-cover.jpg" alt="" />
               <span className="about-play-icon" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
               </span>
-              <span className="about-play-text">{t.videoLabel}</span>
             </button>
           )}
         </div>
@@ -62,19 +61,15 @@ export default function Video() {
           0%,100% { box-shadow: 0 0 0 1px rgba(34,211,238,0.2), 0 0 24px rgba(34,211,238,0.35), 0 0 60px rgba(34,211,238,0.15), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.55); }
           50%      { box-shadow: 0 0 0 1px rgba(34,211,238,0.3), 0 0 36px rgba(34,211,238,0.5),  0 0 80px rgba(34,211,238,0.22), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.75); }
         }
-        .about-video img { width: 100%; height: 100%; object-fit: cover; object-position: 48% center; display: block; }
+        .about-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .about-video iframe { width: 100%; height: 100%; border: 0; display: block; }
         .about-play {
           position: relative; display: block; width: 100%; height: 100%;
           padding: 0; border: 0; background: none; cursor: pointer;
         }
-        .about-play::after {
-          content: ""; position: absolute; inset: 0;
-          background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.75) 100%);
-        }
         .about-play-icon {
-          position: absolute; top: 74%; left: 50%; z-index: 1;
-          width: 72px; height: 72px; margin: -36px 0 0 -36px; padding-left: 4px;
+          position: absolute; bottom: 14px; left: 50%; z-index: 1;
+          width: 56px; height: 56px; margin-left: -28px; padding-left: 4px;
           display: flex; align-items: center; justify-content: center;
           border-radius: 50%; background: #22d3ee; color: #05070a;
           box-shadow: 0 0 32px rgba(34,211,238,0.6);
@@ -82,10 +77,6 @@ export default function Video() {
         }
         .about-play:hover .about-play-icon { transform: scale(1.08); }
         .about-play:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
-        .about-play-text {
-          position: absolute; left: 16px; right: 16px; bottom: 20px; z-index: 1;
-          color: #fff; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; text-align: center;
-        }
         .about-video::before {
           content: ""; position: absolute; inset: 0;
           border-radius: var(--r-lg, 16px);

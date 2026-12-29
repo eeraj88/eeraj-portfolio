@@ -1,6 +1,6 @@
 .ava { position: fixed; left: 0; bottom: 0; z-index: 9000; }
 .ava-figur { position: absolute; left: 0; bottom: 6px; width: 54px; height: 104px; padding: 0; border: 0; background: none; cursor: pointer; transition: opacity .16s, scale .16s; transform-origin: bottom; filter: drop-shadow(0 0 10px var(--cyan-glow)); }
-.ava-figur img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; user-select: none; }
+.ava-figur canvas { position: absolute; left: 50%; bottom: 0; pointer-events: none; }
 .ava-figur:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 8px; }
 .ava-figur.beamt { opacity: 0; scale: 0.3 1.5; }
 .ava-atmet { animation: avaAtmen 2.6s ease-in-out infinite; transform-origin: bottom; }

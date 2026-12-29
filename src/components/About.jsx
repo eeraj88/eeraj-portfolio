@@ -13,7 +13,7 @@ function About() {
 
   const stats = [
     { value: '10+', label: t.about.statsLabels[0] },
-    { value: '14', label: t.about.statsLabels[1] },
+    { value: language === 'de' ? 'Mio.' : '€M', label: t.about.statsLabels[1] },
     { value: '10+', label: t.about.statsLabels[2] }
   ]
 
