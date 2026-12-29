@@ -68,7 +68,6 @@ export default {
     }
   },
   projects: {
-    worte: ['From sales in motorsport …', '… to my own apps and games.'],
     live: 'See it live',
     details: 'More',
     skip: 'Skip',

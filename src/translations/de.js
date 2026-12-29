@@ -68,7 +68,6 @@ export default {
     }
   },
   projects: {
-    worte: ['Vom Vertrieb im Motorsport …', '… zu eigenen Apps und Spielen.'],
     live: 'Live ansehen',
     details: 'Mehr dazu',
     skip: 'Überspringen',

@@ -56,37 +56,14 @@ export function gehirn(n) {
   return p
 }
 
-const symbol = (n, malen) => ausBild(n, 480, 480, g => { g.lineWidth = 30; g.beginPath(); malen(g) }, 0.07)
-
-export const code = n => symbol(n, g => {
-  g.lineWidth = 46
-  g.moveTo(130, 120); g.lineTo(28, 240); g.lineTo(130, 360)
-  g.moveTo(350, 120); g.lineTo(452, 240); g.lineTo(350, 360)
-  g.moveTo(278, 90); g.lineTo(202, 390); g.stroke()
-})
-
-// Die Pixelfigur als Punkte, jeder in der Farbe seines Pixels
-export async function figur(n, quelle, dunkel) {
-  const bild = new Image()
-  bild.src = quelle
-  await bild.decode()
-  const b = bild.naturalWidth, h = bild.naturalHeight
-  const c = document.createElement('canvas')
-  c.width = b; c.height = h
-  const g = c.getContext('2d', { willReadFrequently: true })
-  g.drawImage(bild, 0, 0)
-  const d = g.getImageData(0, 0, b, h).data
-  const voll = []
-  for (let i = 0; i < b * h; i++) if (d[i * 4 + 3] > 200) voll.push(i)
-  const punkte = new Float32Array(n * 3), farben = new Float32Array(n * 4)
+// Kleine Wolke in der Form des Avatars, zu der die Punkte kurz hinfliegen
+export function wolke(n) {
+  const p = new Float32Array(n * 3)
   for (let i = 0; i < n; i++) {
-    const k = voll[Math.floor(Math.random() * voll.length)]
-    punkte.set([((k % b) + Math.random()) / b * 2 - 1, -((Math.floor(k / b) + Math.random()) / h * 2 - 1) * h / b, zufall(-0.06, 0.06)], i * 3)
-    // Auf Schwarz wären Haare und Pulli sonst nicht zu sehen
-    const hell = v => dunkel ? Math.min(1, 0.17 + v / 255 * 1.25) : v / 255
-    farben.set([hell(d[k * 4]), hell(d[k * 4 + 1]), hell(d[k * 4 + 2] * (dunkel ? 1.15 : 1)), 1], i * 4)
+    const w = zufall(0, Math.PI * 2), r = Math.sqrt(Math.random())
+    p.set([Math.cos(w) * r * 0.75, Math.sin(w) * r * 1.7, zufall(-0.05, 0.05)], i * 3)
   }
-  return { punkte, farben, hoch: h / b }
+  return p
 }
 
 // Punkte gleichmäßig auf Linienzügen verteilen
@@ -105,41 +82,6 @@ function aufLinien(linien) {
     const [a, b] = stuecke[u], t = Math.random()
     return [0, 1, 2].map(k => a[k] + (b[k] - a[k]) * t + zufall(-0.006, 0.006))
   }
-}
-const ring = (x, y, z, r) => Array.from({ length: 49 }, (_, i) => { const w = i / 48 * Math.PI * 2; return [x + Math.cos(w) * r, y + Math.sin(w) * r, z] })
-// Weiche Kurve durch ein paar Stützpunkte
-const kurve = p => p.slice(1).flatMap((_, i) => {
-  const [a, b, c, d] = [p[Math.max(i - 1, 0)], p[i], p[i + 1], p[Math.min(i + 2, p.length - 1)]]
-  return Array.from({ length: 9 }, (_, j) => { const t = j / 8; return [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t)) })
-})
-
-// Rennwagen als Drahtmodell: Dach und Haube als Kurve, quer über die Breite gezogen, dazu Räder und Heckflügel
-export function auto(n) {
-  const oben = kurve([[-0.98, -0.02], [-0.8, 0.09], [-0.5, 0.13], [-0.2, 0.36], [0.12, 0.4], [0.36, 0.2], [0.72, 0.1], [0.95, -0.02], [1, -0.13]])
-  const halb = (x, y) => (y > 0.14 ? 0.36 - (y - 0.14) * 0.35 : 0.44) * (1 - 0.18 * Math.abs(x) ** 4)
-  const linien = []
-  for (const s of [-1, 1]) {
-    linien.push(oben.map(([x, y]) => [x, y, s * halb(x, y)]))
-    linien.push([[-0.98, -0.02], [-0.98, -0.2], [-0.8, -0.22]].map(([x, y]) => [x, y, s * 0.37]))
-    linien.push([[-0.4, -0.24, s * 0.44], [0.4, -0.24, s * 0.44]], [[0.82, -0.22, s * 0.4], [1, -0.2, s * 0.36], [1, -0.13, s * 0.36]])
-    linien.push([[-0.42, 0.13], [-0.18, 0.31], [0.1, 0.34], [0.3, 0.17], [-0.42, 0.13]].map(([x, y]) => [x, y, s * 0.4])) // Fenster
-    linien.push([[-0.06, 0.33, s * 0.4], [-0.08, -0.22, s * 0.45]]) // Tür
-    for (const x of [-0.6, 0.61]) for (const [r, z] of [[0.21, 0.45], [0.21, 0.3], [0.13, 0.46], [0.05, 0.46]]) for (let k = 0; k < (r > 0.2 ? 2 : 1); k++) linien.push(ring(x, -0.2, s * z, r - k * 0.012))
-    for (const x of [-0.6, 0.61]) for (let k = 0; k < 5; k++) { const w = k / 5 * Math.PI * 2; linien.push([[x, -0.2, s * 0.46], [x + Math.cos(w) * 0.13, -0.2 + Math.sin(w) * 0.13, s * 0.46]]) }
-    linien.push([[-0.86, 0.08, s * 0.24], [-0.92, 0.27, s * 0.24]])
-  }
-  for (let i = 0; i < oben.length; i += 5) { const [x, y] = oben[i], w = halb(x, y); linien.push([[x, y, -w], [x, y, w]]) }
-  for (const z of [-0.09, 0.09]) linien.push(oben.map(([x, y]) => [x, y + 0.004, z])) // Rennstreifen
-  for (const [x, y] of [[-1, 0.26], [-0.84, 0.29]]) linien.push([[x, y, -0.42], [x, y, 0.42]])
-  linien.push([[-1, 0.26, -0.42], [-0.84, 0.29, -0.42]], [[-1, 0.26, 0.42], [-0.84, 0.29, 0.42]], [[1, -0.13, -0.36], [1, -0.13, 0.36]], [[1, -0.2, -0.36], [1, -0.2, 0.36]])
-  const nimm = aufLinien(linien), p = new Float32Array(n * 3)
-  for (let i = 0; i < n; i++) {
-    let q
-    if (Math.random() < 0.86) q = nimm()
-    else { const [x, y] = oben[Math.floor(Math.random() * oben.length)]; q = [x + zufall(-0.02, 0.02), y, zufall(-1, 1) * halb(x, y)] }
-    p.set(q, i * 3)
-  }
-  return p
 }
 
 // Netz: In der Mitte einer, der Wissen weitergibt, außen herum die anderen
