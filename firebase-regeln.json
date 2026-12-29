@@ -1,20 +1,121 @@
 {
   "rules": {
-    "trainers": { ".read": true, ".indexOn": ["score"], "$id": { ".write": "newData.exists()" } },
-    "likes": { ".read": true, "$projekt": { "$nutzer": { ".write": "newData.exists()" } } },
-    "comments": { ".read": true, "$projekt": { "$id": { ".write": "!data.exists() && newData.exists()" } } },
-    "stats": { "visitors": { ".read": true, ".write": "newData.isNumber()" } },
+    "trainers": {
+      ".read": true,
+      ".indexOn": [
+        "score"
+      ],
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() ? (newData.child('level').val() <= 10 && newData.child('wins').val() <= 20) : (newData.child('createdAt').val() == data.child('createdAt').val() && newData.child('level').val() >= data.child('level').val() && newData.child('wins').val() >= data.child('wins').val() && newData.child('losses').val() >= data.child('losses').val() && newData.child('totalVisits').val() >= data.child('totalVisits').val() && newData.child('level').val() <= data.child('level').val() + 10 && newData.child('wins').val() <= data.child('wins').val() + 20))",
+        ".validate": "newData.hasChildren(['trainerName', 'pokemonId', 'level', 'wins', 'losses', 'isShiny', 'score', 'createdAt', 'totalVisits']) && newData.child('trainerName').val() == $id && (newData.child('defeatedArenas').exists() ? (newData.child('score').val() >= (newData.child('level').val() * 100 + newData.child('wins').val() * 50 - newData.child('losses').val() * 10 + (newData.child('isShiny').val() == true ? 1000 : 0)) && newData.child('score').val() <= (newData.child('level').val() * 100 + newData.child('wins').val() * 50 - newData.child('losses').val() * 10 + (newData.child('isShiny').val() == true ? 1000 : 0)) + 10000) : (newData.child('score').val() == (newData.child('level').val() * 100 + newData.child('wins').val() * 50 - newData.child('losses').val() * 10 + (newData.child('isShiny').val() == true ? 1000 : 0)) || (newData.child('score').val() == 0 && (newData.child('level').val() * 100 + newData.child('wins').val() * 50 - newData.child('losses').val() * 10 + (newData.child('isShiny').val() == true ? 1000 : 0)) < 0)))",
+        "trainerName": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 50 && !newData.val().matches(/https?:|www\\./i)"
+        },
+        "pokemonId": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000"
+        },
+        "baseId": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000"
+        },
+        "level": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100"
+        },
+        "xp": {
+          ".validate": "newData.isNumber()"
+        },
+        "wins": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+        },
+        "losses": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+        },
+        "totalVisits": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+        },
+        "score": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+        },
+        "isShiny": {
+          ".validate": "newData.isBoolean()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "lastVisit": {
+          ".validate": "newData.isNumber()"
+        },
+        "lastUpdated": {
+          ".validate": "newData.isNumber()"
+        },
+        "defeatedArenas": {
+          "$i": {
+            ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.isNumber()"
+          }
+        },
+        "moves": {
+          "$i": {
+            ".validate": "$i.matches(/^[0-9]$/)",
+            "statBoost": {
+              "$wert": {
+                ".validate": "$wert.length <= 30 && newData.isNumber()"
+              }
+            },
+            "$feld": {
+              ".validate": "$feld.length <= 20 && (newData.isNumber() || (newData.isString() && newData.val().length <= 60))"
+            }
+          }
+        },
+        "$anderes": {
+          ".validate": false
+        }
+      }
+    },
+    "likes": {
+      ".read": true,
+      "$projekt": {
+        "$nutzer": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "$projekt.length <= 40 && $nutzer.matches(/^user_[a-z0-9]{1,20}$/) && newData.isNumber()"
+        }
+      }
+    },
+    "comments": {
+      ".read": true,
+      "$projekt": {
+        "$id": {
+          ".write": "!data.exists() && newData.exists()"
+        }
+      }
+    },
+    "stats": {
+      "visitors": {
+        ".read": true,
+        ".write": "newData.isNumber() && newData.val() == (data.exists() ? data.val() + 1 : 1)"
+      }
+    },
     "reviews": {
       ".read": true,
       "$id": {
         ".write": "!data.exists() && newData.exists()",
         ".validate": "newData.hasChildren(['name', 'text', 'zeit'])",
-        "name": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 50 && !newData.val().matches(/https?:|www\\./i)" },
-        "woher": { ".validate": "newData.isString() && newData.val().length <= 80 && !newData.val().matches(/https?:|www\\./i)" },
-        "text": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 800 && !newData.val().matches(/https?:|www\\./i)" },
-        "sterne": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
-        "zeit": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
-        "$anderes": { ".validate": false }
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 50 && !newData.val().matches(/https?:|www\\./i)"
+        },
+        "woher": {
+          ".validate": "newData.isString() && newData.val().length <= 80 && !newData.val().matches(/https?:|www\\./i)"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 800 && !newData.val().matches(/https?:|www\\./i)"
+        },
+        "sterne": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+        },
+        "zeit": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+        },
+        "$anderes": {
+          ".validate": false
+        }
       }
     }
   }

@@ -162,7 +162,7 @@ export default function Leaderboard({ isNav = false, iconOnly = false }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>{getStarterEmoji(trainer.pokemonId)}</span>
                       <span style={{ fontFamily: fontDisplay, fontSize: '13px', fontWeight: 600, color: C.text0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {trainer.name}
+                        {trainer.trainerName || trainer.name || 'Unbekannt'}
                       </span>
                       {trainer.isShiny && <span style={{ color: '#fbbf24' }}>✨</span>}
                     </div>
