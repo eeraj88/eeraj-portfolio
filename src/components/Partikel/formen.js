@@ -56,6 +56,17 @@ export function gehirn(n) {
   return p
 }
 
+// Kreislauf aus drei Pfeilen: immer wieder die nächste Runde
+export const kreislauf = n => ausBild(n, 720, 720, g => {
+  g.translate(360, 360); g.lineCap = 'butt'
+  for (let i = 0; i < 3; i++) {
+    g.lineWidth = 62
+    g.beginPath(); g.arc(0, 0, 262, 0.12, 1.52); g.stroke()
+    g.save(); g.rotate(1.5); g.beginPath(); g.moveTo(174, 0); g.lineTo(350, 0); g.lineTo(256, 122); g.fill(); g.restore()
+    g.rotate(Math.PI * 2 / 3)
+  }
+}, 0.09)
+
 // Kleine Wolke in der Form des Avatars, zu der die Punkte kurz hinfliegen
 export function wolke(n) {
   const p = new Float32Array(n * 3)
@@ -84,7 +95,7 @@ function aufLinien(linien) {
   }
 }
 
-// Netz: In der Mitte einer, der Wissen weitergibt, außen herum die anderen
+// Netz: In der Mitte einer, außen herum die Kunden
 export function netz(n) {
   const knoten = Array.from({ length: 30 }, (_, i) => { const y = 1 - 2 * (i + 0.5) / 30, r = Math.sqrt(1 - y * y), w = i * 2.39996; return [r * Math.cos(w), y, r * Math.sin(w)] })
   const linien = []

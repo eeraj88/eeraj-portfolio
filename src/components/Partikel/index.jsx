@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { streu, wort, gehirn, netz, wolke } from './formen'
+import { streu, wort, gehirn, netz, wolke, kreislauf } from './formen'
 
 // Tausende Punkte im Hintergrund, die beim Scrollen Formen bilden.
 // Bereiche mit data-formen="name,hirn" sagen, welche Form wann dran ist. Dazwischen schweben die Punkte frei.
@@ -106,15 +106,15 @@ export default function Partikel({ istDunkel }) {
 
     // Mitte, Größe und Deckkraft einer Form im Fenster
     const lage = m => {
-      const klein = Math.min(breite, hoehe)
+      const klein = Math.min(breite * 0.33, hoehe * 0.28, 340)
       if (m.form === 'streu') return [0, 0, 1, 1]
       // solange der Bereich noch nicht oder nicht mehr steht, wandert die Form mit ihm
       const r = m.el.getBoundingClientRect()
       const versatz = r.top > 0 ? r.top : Math.min(0, r.bottom - hoehe)
       if (m.form === 'bot') return [breite / 2 - 51, 58 - hoehe / 2, 27, 0.3]
-      if (m.form === 'netz') return [0, hoehe * 0.05 - versatz, Math.min(klein * 0.31, 320), 0.95]
+      if (m.form === 'netz') return [0, hoehe * 0.09 - versatz, klein, 0.95]
       if (m.form === 'name') return [0, hoehe * 0.06 - versatz, Math.min(breite * 0.43, 720), 1]
-      return [0, hoehe * 0.05 - versatz, Math.min(klein * 0.33, 340), 1]
+      return [0, hoehe * 0.09 - versatz, klein, 1]
     }
 
     const malen = ms => {
@@ -162,7 +162,7 @@ export default function Partikel({ istDunkel }) {
 
     // Formen erst rechnen, wenn die Seite steht
     const spaeter = setTimeout(async () => {
-      for (const [name, mach] of Object.entries({ hirn: gehirn, netz, bot: wolke })) {
+      for (const [name, mach] of Object.entries({ hirn: gehirn, netz, bot: wolke, kreis: kreislauf })) {
         await new Promise(f => setTimeout(f, 60))
         if (aktiv) formen[name] = puffer(mach(anzahl))
       }

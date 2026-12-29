@@ -123,6 +123,7 @@
 :root,
 [data-theme="dark"] {
   --bg-0: #050505;
+  --flaeche: #0d1c22;
   --bg-1: #0a0a0a;
   --bg-2: #111111;
   --text-0: #ffffff;
@@ -140,6 +141,7 @@
 /* Light Mode */
 [data-theme="light"] {
   --bg-0: #f4f5f7;
+  --flaeche: #dcebf0;
   --bg-1: #fafbfc;
   --bg-2: #ffffff;
   --bg-3: #f1f5f9;

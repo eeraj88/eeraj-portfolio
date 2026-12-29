@@ -55,7 +55,7 @@ function Footer() {
   ]
 
   return (
-    <footer className="relative py-16 px-4" style={{ borderTop: '1px solid var(--cyan-border)', background: 'var(--bg-0)' }}>
+    <footer className="relative py-16 px-4" style={{ borderTop: '1px solid var(--cyan-border)', background: 'var(--flaeche)' }}>
       {/* Cyan top glow line */}
       {istDunkel && (
         <div style={{
@@ -105,7 +105,7 @@ function Footer() {
                   borderRadius: '9px',
                   background: 'var(--cyan-bg-soft)',
                   border: '1px solid rgba(34,211,238,0.5)',
-                  color: '#22d3ee',
+                  color: 'var(--cyan)',
                   textDecoration: 'none',
                   transition: 'all 0.25s',
                 }}
@@ -168,7 +168,7 @@ function Footer() {
               fontSize: '11px',
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: '#22d3ee',
+              color: 'var(--cyan)',
               marginBottom: '16px'
             }}>
               Navigation
@@ -206,7 +206,7 @@ function Footer() {
               fontSize: '11px',
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: '#22d3ee',
+              color: 'var(--cyan)',
               marginBottom: '16px'
             }}>
               Connect
@@ -280,9 +280,9 @@ function Footer() {
             color: 'var(--text-3)'
           }}>
             Built with{' '}
-            <span style={{ color: '#22d3ee' }}>React</span>
+            <span style={{ color: 'var(--cyan)' }}>React</span>
             {' '}+{' '}
-            <span style={{ color: '#22d3ee' }}>Tailwind CSS</span>
+            <span style={{ color: 'var(--cyan)' }}>Tailwind CSS</span>
           </p>
         </div>
       </div>
