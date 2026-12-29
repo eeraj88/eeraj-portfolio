@@ -102,7 +102,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      style={{ padding: '96px 0', background: 'var(--bg-0)', position: 'relative' }}
+      style={{ padding: '96px 0', position: 'relative' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px' }}>
 

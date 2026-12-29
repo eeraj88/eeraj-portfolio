@@ -79,5 +79,14 @@
   .platz { position: static; height: auto; } .karte { min-height: min(620px, 84vh); transform: none !important; }
 }
 
-/* Abgesetzte Bereiche: fast schwarz, getrennt durch eine feine Linie */
-#about, #skills, #testimonials { border-block: 1px solid var(--cyan-border); }
+/* Abgesetzte Bereiche: Boden wie der Rand eines Planeten, darüber leuchtet der Horizont. Unten geht er weich ins All über. */
+.boden { position: relative; isolation: isolate; }
+.boden::before {
+  content: ""; position: absolute; inset: 26px -4vw 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--cyan-bg-soft), transparent 220px), var(--bg-0);
+  border-top: 1px solid var(--cyan-border-strong); border-radius: 50% 50% 0 0 / clamp(26px, 4.5vw, 64px) clamp(26px, 4.5vw, 64px) 0 0;
+  box-shadow: 0 -6px 26px -6px var(--cyan-glow);
+  --weich: linear-gradient(#000 calc(100% - 140px), transparent) 0 -60px / 100% calc(100% + 60px) no-repeat no-clip;
+  -webkit-mask: var(--weich); mask: var(--weich);
+}
+footer.boden::before { -webkit-mask: none; mask: none; }

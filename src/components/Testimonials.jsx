@@ -138,10 +138,8 @@ function Testimonials() {
   const haelfte = laeuft ? Array.from({ length: Math.ceil(8 / stimmen.length) }, () => stimmen).flat() : stimmen
 
   return (
-    <section id="testimonials" style={{
-      padding: '96px 0',
-      background: 'var(--flaeche)',
-      position: 'relative', overflow: 'hidden',
+    <section id="testimonials" className="boden" style={{
+      padding: '96px 0', overflow: 'hidden',
     }}>
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3 }}>
         {/* Section head */}

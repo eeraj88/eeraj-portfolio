@@ -1,5 +1,3 @@
-import { useContext } from 'react'
-import { ThemeContext } from '../Context/ThemeContext'
 import { useLanguage } from '../Context/LanguageContext'
 import translationsDe from '../translations/de'
 import translationsEn from '../translations/en'
@@ -11,7 +9,6 @@ const translations = {
 import VisitorCounter from './VisitorCounter'
 
 function Footer() {
-  const { istDunkel } = useContext(ThemeContext)
   const { language } = useLanguage()
   const t = translations[language]
   const aktuellesJahr = new Date().getFullYear()
@@ -55,16 +52,7 @@ function Footer() {
   ]
 
   return (
-    <footer className="relative py-16 px-4" style={{ borderTop: '1px solid var(--cyan-border)', background: 'var(--flaeche)' }}>
-      {/* Cyan top glow line */}
-      {istDunkel && (
-        <div style={{
-          position: 'absolute', top: 0, left: '10%', right: '10%', height: '1px',
-          background: 'linear-gradient(90deg, transparent, rgba(34,211,238,0.5), transparent)',
-          pointerEvents: 'none'
-        }} />
-      )}
-
+    <footer className="boden pt-28 pb-16 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
 
