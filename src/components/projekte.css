@@ -78,3 +78,6 @@
   .pk-leiste { position: relative; top: 0; }
   .platz { position: static; height: auto; } .karte { min-height: min(620px, 84vh); transform: none !important; }
 }
+
+/* Abgesetzte Bereiche: fast schwarz, getrennt durch eine feine Linie */
+#about, #skills, #testimonials { border-block: 1px solid var(--cyan-border); }
