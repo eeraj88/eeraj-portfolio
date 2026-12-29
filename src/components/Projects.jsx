@@ -1,12 +1,12 @@
-import { useState, useContext } from 'react'
+import { useState, useEffect } from 'react'
 import projects from '../data/projects'
-import { ThemeContext } from '../Context/ThemeContext'
 import { useLanguage } from '../Context/LanguageContext'
 import translationsDe from '../translations/de'
 import translationsEn from '../translations/en'
-import { giveXP } from './PokemonBuddy'
 import LikeButton from './LikeButton'
 import Comments from './Comments'
+import { masse, zuKarte, flach, ruhig } from '../lib/stapel'
+import './projekte.css'
 
 const translations = {
   de: translationsDe,
@@ -18,209 +18,107 @@ const fontDisplay = "'Space Grotesk', system-ui, sans-serif"
 const fontMono = "'JetBrains Mono', ui-monospace, monospace"
 const ease = 'cubic-bezier(0.22, 0.61, 0.36, 1)'
 
-function FilterBtn({ label, active, onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        fontFamily: fontMono, fontSize: '12px', letterSpacing: '0.04em',
-        padding: '9px 18px', borderRadius: '9999px',
-        background: active ? C.cyan : 'transparent',
-        border: `1px solid ${active ? 'var(--cyan)' : 'var(--cyan-border)'}`,
-        color: active ? 'var(--bg-0)' : 'var(--text-2)',
-        boxShadow: active ? `0 0 16px ${C.cyanGlow}` : 'none',
-        cursor: 'pointer',
-        transition: `all 0.25s ${ease}`,
-        fontWeight: active ? 600 : 400,
-      }}
-      onMouseEnter={e => { if (!active) { e.currentTarget.style.color = 'var(--cyan)'; e.currentTarget.style.borderColor = 'var(--cyan-border-strong)' } }}
-      onMouseLeave={e => { if (!active) { e.currentTarget.style.color = 'var(--text-2)'; e.currentTarget.style.borderColor = 'var(--cyan-border)' } }}
-    >
-      {label}
-    </button>
-  )
-}
-
 const titelVon = (p, lang) => (lang === 'en' && p.titelEn) || p.titel
 const textVon = (p, lang) => (lang === 'en' && p.beschreibungEn) || p.beschreibung
 
-function ProjectCard({ projekt, onClick, detailsLabel, wipLabel, language }) {
-  const [hov, setHov] = useState(false)
+// "Hidden Word – Multiplayer-Wortspiel mit KI" wird zu großem Namen und kleiner Zeile darunter
+const unterzeile = (p, lang) => titelVon(p, lang).split(' – ')[1] || (p.id === 8 ? (lang === 'en' ? 'Lead search for construction sales' : 'Leadsuche für den Bauvertrieb') : (lang === 'en' ? 'AI app for field sales' : 'KI-App für den Außendienst'))
+
+function Karte({ projekt: p, nr, onClick, t, language }) {
   return (
-    <div
-      data-projekt={projekt.id}
-      onClick={() => onClick(projekt)}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        background: C.bg2,
-        border: `1px solid ${hov ? 'var(--cyan-border-strong)' : 'var(--cyan-border)'}`,
-        borderRadius: '16px', overflow: 'hidden',
-        position: 'relative',
-        transform: hov ? 'translateY(-6px)' : 'none',
-        boxShadow: hov ? `0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(34,211,238,0.15)` : 'none',
-        transition: `all 0.35s ${ease}`,
-        cursor: 'pointer',
-        display: 'flex', flexDirection: 'column',
-      }}
-    >
-      {/* Inner glow border on hover */}
-      {hov && (
-        <div style={{
-          position: 'absolute', inset: 0, borderRadius: '16px',
-          border: `1px solid ${C.cyan}`,
-          boxShadow: `0 0 20px ${C.cyanGlow}`,
-          pointerEvents: 'none', zIndex: 3,
-        }} />
-      )}
-
-      {/* Image */}
-      <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden', background: C.bg3 }}>
-        {projekt.bild ? (
-          <img
-            src={projekt.bild}
-            alt={titelVon(projekt, language)}
-            style={{
-              width: '100%', height: '100%', objectFit: 'cover',
-              transform: hov ? 'scale(1.06)' : 'scale(1)',
-              transition: `transform 0.6s ${ease}`,
-            }}
-          />
-        ) : (
-          <div style={{
-            width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: `radial-gradient(ellipse at center, rgba(34,211,238,0.08) 0%, transparent 70%)`,
-          }}>
-            <span style={{ fontFamily: fontMono, fontSize: '48px', fontWeight: 700, color: C.cyanBorder }}>
-              {String(projekt.id).padStart(2, '0')}
-            </span>
-          </div>
-        )}
-        {/* Gradient overlay */}
-        <div style={{
-          position: 'absolute', inset: 0,
-          background: 'linear-gradient(180deg, transparent 40%, rgba(5,5,5,0.7) 100%)',
-          opacity: hov ? 1 : 0, transition: 'opacity 0.3s',
-        }} />
-        {projekt.status === 'wip' && (
-          <div style={{
-            position: 'absolute', top: '14px', right: '16px',
-            fontFamily: fontMono, fontSize: '11px', letterSpacing: '0.06em',
-            color: '#fbbf24', background: 'rgba(5,5,5,0.8)',
-            padding: '4px 10px', borderRadius: '9999px',
-            border: '1px solid rgba(251,191,36,0.5)', zIndex: 2,
-          }}>
-            {wipLabel}
-          </div>
-        )}
-      </div>
-
-      {/* Body */}
-      <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <h3 style={{ fontFamily: fontDisplay, fontSize: '19px', fontWeight: 600, color: C.text0, margin: '0 0 10px', letterSpacing: '-0.01em' }}>
-          {titelVon(projekt, language)}
-        </h3>
-        <p style={{ fontSize: '14px', color: C.text2, margin: '0 0 18px', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-          {textVon(projekt, language)}
-        </p>
-
-        {/* Tech chips */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: 'auto', marginBottom: '18px' }}>
-          {projekt.technologien.slice(0, 3).map(tech => (
-            <span key={tech} style={{
-              fontFamily: fontMono, fontSize: '10px', padding: '4px 9px', borderRadius: '9999px',
-              background: 'transparent',
-              border: '1px solid var(--cyan-border)',
-              color: 'var(--text-1)',
-            }}>{tech}</span>
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--cyan-border)' }}>
-          <span style={{ fontFamily: fontMono, fontSize: '12px', color: C.cyan, letterSpacing: '0.04em', display: 'inline-flex', alignItems: 'center', gap: hov ? '10px' : '6px', transition: 'gap 0.2s' }}>
-            {detailsLabel}
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div onClick={e => e.stopPropagation()}><LikeButton projectId={projekt.id} compact /></div>
-            {projekt.github && (
-              <a href={projekt.github} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()}
-                style={{ fontFamily: fontMono, fontSize: '12px', color: C.text3, textDecoration: 'none', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.currentTarget.style.color = C.cyan}
-                onMouseLeave={e => e.currentTarget.style.color = C.text3}
-              >GitHub</a>
-            )}
-            {projekt.link && projekt.link !== '#' && (
-              <a href={projekt.link} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()}
-                style={{ fontFamily: fontMono, fontSize: '12px', color: C.cyan, textDecoration: 'none' }}
-              >Live →</a>
-            )}
+    <div className="platz" onFocus={e => { if (e.target.matches(':focus-visible')) zuKarte(nr) }}>
+      <article className="karte" data-projekt={p.id} style={{ '--ton': p.ton, '--grund': p.grund, '--fokus': p.fokus }}>
+        <div className="karte-text">
+          <h3>{p.kurz}</h3>
+          <small>{unterzeile(p, language)}</small>
+          <p>{textVon(p, language)}</p>
+          <div className="karte-technik">{p.technologien.slice(0, 4).join(' · ')}</div>
+          <div className="karte-knoepfe">
+            {p.link && <a className="haupt" href={p.link} target="_blank" rel="noreferrer">{t.projects.live}</a>}
+            <button type="button" onClick={() => onClick(p)}>{t.projects.details}</button>
+            {p.github && <a href={p.github} target="_blank" rel="noreferrer">GitHub</a>}
+            <LikeButton projectId={p.id} compact />
           </div>
         </div>
-      </div>
+        <div className="karte-bild"><img src={p.bild} alt="" loading="lazy" /></div>
+      </article>
     </div>
   )
 }
 
 function Projects() {
-  const { istDunkel } = useContext(ThemeContext)
   const { language } = useLanguage()
   const t = translations[language]
-  const [aktiverFilter, setAktiverFilter] = useState('__all__')
   const [aktivesProjekt, setAktivesProjekt] = useState(null)
-  const [viewedProjects, setViewedProjects] = useState(new Set())
+  const [oben, setOben] = useState(-1) // Karte, die gerade vorne liegt
 
-  const alleKategorien = projects.flatMap(p => Array.isArray(p.kategorie) ? p.kategorie : [p.kategorie])
-  const kategorienRaw = [...new Set(alleKategorien)]
-  const kategorien = [{ key: '__all__', label: t.projects.filters.all }, ...kategorienRaw.map(k => ({ key: k, label: k }))]
-
-  const gefiltert = aktiverFilter === '__all__'
-    ? projects
-    : projects.filter(p => (Array.isArray(p.kategorie) ? p.kategorie : [p.kategorie]).includes(aktiverFilter))
-
-  const openProject = (p) => {
-    setAktivesProjekt(p)
-    if (!viewedProjects.has(p.id)) {
-      setViewedProjects(prev => new Set([...prev, p.id]))
-      giveXP(10, 'Projekt angeschaut')
+  // Karten je nach Scrollstand kippen, verkleinern und abdunkeln
+  useEffect(() => {
+    let id = 0, m = null
+    const malen = () => {
+      id = 0
+      if (!m) m = masse()
+      if (!m) return
+      const s = (window.scrollY - m.start) / m.schritt, letzte = m.plaetze.length - 1
+      setOben(s < -0.6 ? -1 : Math.min(letzte, Math.max(0, Math.round(s))))
+      if (flach()) return
+      const schmal = window.innerWidth < 900
+      m.plaetze.forEach((platz, i) => {
+        const karte = platz.firstElementChild
+        const d = Math.max(-1, Math.min(s, letzte) - i) // unter 0: kommt noch, über 0: wird verdeckt
+        const zu = Math.max(0, Math.min(d, 1)), tief = Math.max(0, Math.min(d, 3)), an = Math.max(0, -d)
+        const kippen = Math.sin(zu * Math.PI) * 9 - an * 16
+        karte.style.transform = `translate3d(0, ${-tief * (schmal ? 7 : 11)}px, ${-Math.sin(zu * Math.PI) * 90}px) rotateX(${kippen}deg) scale(${1 - tief * 0.045 - an * 0.06})`
+        karte.style.visibility = d > 3.2 ? 'hidden' : ''
+        karte.style.setProperty('--schatten', (zu * 0.62).toFixed(3))
+        karte.style.setProperty('--schub', `${(an * 3.5 - zu * 3).toFixed(2)}%`)
+        karte.style.setProperty('--zoom', (1 + an * 0.22).toFixed(3))
+      })
     }
-  }
+    const los = () => { if (!id) id = requestAnimationFrame(malen) }
+    const neu = () => { m = null; los() }
+    const beobachter = new ResizeObserver(neu)
+    beobachter.observe(document.body)
+    window.addEventListener('scroll', los, { passive: true })
+    window.addEventListener('resize', neu)
+    los()
+    return () => { cancelAnimationFrame(id); beobachter.disconnect(); window.removeEventListener('scroll', los); window.removeEventListener('resize', neu) }
+  }, [])
+
+  useEffect(() => {
+    if (!aktivesProjekt) return
+    const taste = e => { if (e.key === 'Escape') setAktivesProjekt(null) }
+    document.addEventListener('keydown', taste)
+    return () => document.removeEventListener('keydown', taste)
+  }, [aktivesProjekt])
+
+  const ueberspringen = () => document.getElementById('testimonials')?.scrollIntoView({ behavior: ruhig() ? 'instant' : 'smooth' })
 
   return (
-    <section id="projects" style={{ padding: '96px 0', background: 'var(--bg-0)', position: 'relative' }}>
-      <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3 }}>
-        {/* Section head */}
-        <div style={{ marginBottom: '56px' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: fontMono, fontSize: '12px', letterSpacing: '0.18em', textTransform: 'uppercase', color: C.cyan }}>
-            <span style={{ width: '24px', height: '1px', background: C.cyan, boxShadow: `0 0 6px ${C.cyanGlow}`, display: 'inline-block' }} />
-            {t.projects.eyebrow}
-          </span>
-          <h2 style={{ fontFamily: fontDisplay, fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 600, letterSpacing: '-0.025em', lineHeight: 1.05, margin: '16px 0 12px', color: 'var(--text-0)' }}>
-            {t.projects.headingPre}<em style={{ fontStyle: 'normal', color: 'var(--cyan)', textShadow: '0 0 24px var(--cyan-glow)' }}>{t.projects.title}</em>
-          </h2>
-          <p style={{ color: 'var(--text-2)', fontSize: '16px' }}>{t.projects.subtitle}</p>
+    <section id="projects" style={{ position: 'relative' }}>
+      <div className="pk-kopf" data-formen="radar,mikro,rakete" data-seite="rechts">
+        <div className="pk-fest">
+          <h2 className="pk-titel">{t.projects.headingPre}<em>{t.projects.title}</em></h2>
+          <p>{t.projects.subtitle}</p>
         </div>
+      </div>
 
-        {/* Filters */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '40px' }}>
-          {kategorien.map(({ key, label }) => (
-            <FilterBtn key={key} label={label} active={aktiverFilter === key} onClick={() => setAktiverFilter(key)} />
+      <div>
+        <nav className="pk-leiste" aria-label={t.projects.title} style={{ '--ton': projects[oben]?.ton }}>
+          {projects.map((p, i) => (
+            <button key={p.id} type="button" aria-current={oben === i} aria-label={p.kurz} onClick={() => zuKarte(i)}><b>{p.kurz}</b><i>{i + 1}</i></button>
           ))}
-        </div>
-
-        {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }} className="projects-grid">
-          {gefiltert.map(p => (
-            <ProjectCard key={p.id} projekt={p} onClick={openProject} detailsLabel={t.projects.detailsLink} wipLabel={t.projects.wip} language={language} />
-          ))}
+          <button type="button" className="pk-weiter" onClick={ueberspringen}>{t.projects.skip}</button>
+        </nav>
+        <div className="pk-stapel" data-stapel>
+          {projects.map((p, i) => <Karte key={p.id} projekt={p} nr={i} onClick={setAktivesProjekt} t={t} language={language} />)}
         </div>
       </div>
 
       {/* Modal */}
       {aktivesProjekt && (
         <div
-          style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.85)', padding: '16px', backdropFilter: 'blur(8px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 70, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.85)', padding: '16px', backdropFilter: 'blur(8px)' }}
           onClick={() => setAktivesProjekt(null)}
         >
           <div
@@ -274,10 +172,6 @@ function Projects() {
         </div>
       )}
 
-      <style>{`
-        @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2,1fr) !important; } }
-        @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr !important; } }
-      `}</style>
     </section>
   )
 }

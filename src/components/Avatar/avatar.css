@@ -3,8 +3,6 @@
 .ava-figur img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; user-select: none; }
 .ava-figur:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 8px; }
 .ava-figur.beamt { opacity: 0; scale: 0.3 1.5; }
-.ava-tanzt { animation: avaTanz .35s ease-in-out infinite alternate; transform-origin: bottom; }
-@keyframes avaTanz { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-3px); } }
 .ava-atmet { animation: avaAtmen 2.6s ease-in-out infinite; transform-origin: bottom; }
 @keyframes avaAtmen { 50% { transform: scaleY(1.015); } }
 
@@ -35,20 +33,20 @@
 .ava-eingabe input { flex: 1; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 12px; font: 16px 'Space Grotesk', system-ui, sans-serif; color: var(--text-0); background: var(--bg-0); border: 1px solid var(--cyan-border-strong); border-radius: 10px; }
 .ava-eingabe input::placeholder { color: var(--text-2); opacity: 1; }
 .ava-eingabe button { min-width: 42px; height: 42px; border: 0; border-radius: 10px; background: var(--cyan); color: var(--bg-0); font-size: 18px; }
-.ava-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
-.ava-knoepfe button { min-height: 38px; font-size: 14px; border: 1px solid var(--cyan-border); border-radius: 9px; background: none; }
+.ava-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ava-knoepfe button { flex: 1 1 auto; padding: 0 10px; min-height: 38px; font-size: 14px; border: 1px solid var(--cyan-border); border-radius: 9px; background: none; }
 .ava-knoepfe button:hover { border-color: var(--cyan); }
 .ava-fuss { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 14px; font-size: 14px; }
 .ava-fuss > span { margin-right: auto; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.ava-fuss button, .ava-fuss a, .ava-stile button { min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--cyan-border-strong); border-radius: 9px; background: none; text-decoration: none; }
-.ava-fuss .ava-haupt, .ava-stile [aria-pressed="true"] { background: var(--cyan); color: var(--bg-0); border-color: var(--cyan); font-weight: 600; }
+.ava-fuss button, .ava-fuss a { min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--cyan-border-strong); border-radius: 9px; background: none; text-decoration: none; }
+.ava-fuss .ava-haupt { background: var(--cyan); color: var(--bg-0); border-color: var(--cyan); font-weight: 600; }
 .ava-profil { margin: 12px 0 0; padding: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.55 'Space Grotesk', system-ui, sans-serif; background: var(--bg-0); border-radius: 9px; }
-.ava-stile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ava-rollen { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 12px; background: var(--bg-0); }
+.ava-rollen button { min-height: 38px; border: 0; border-radius: 9px; background: none; font-size: 14px; }
+.ava-rollen [aria-pressed="true"] { background: var(--cyan); color: var(--bg-0); font-weight: 600; }
 .ava-blase :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 .ava-licht { position: fixed; z-index: 8000; border-radius: 18px; border: 2px solid var(--cyan); box-shadow: 0 0 0 200vmax rgba(0,0,0,0.62), 0 0 40px var(--cyan-glow); pointer-events: none; }
-.ava-wisch { position: fixed; inset: 0; z-index: 8500; pointer-events: none; background: linear-gradient(90deg, transparent, var(--cyan) 45%, #fff 50%, var(--cyan) 55%, transparent); animation: avaWisch 1s linear both; }
-@keyframes avaWisch { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 
 /* Röntgenblick */
 .xr-rahmen { position: fixed; z-index: 8000; pointer-events: none; border: 2px dashed var(--cyan); border-radius: 10px; background: rgba(34,211,238,0.07); transition: all .15s; }
@@ -68,27 +66,8 @@
 .xr-code pre i { display: inline-block; width: 44px; margin-right: 14px; text-align: right; font-style: normal; color: #5b6777; user-select: none; }
 @keyframes xrZeile { from { opacity: 0; transform: translateX(-10px); } }
 
-/* Seite umbauen: Farben und Schrift über die Variablen der Seite, Rest über eine Farbschicht */
-.stil-schicht { display: none; position: fixed; inset: 0; z-index: 7000; pointer-events: none; }
-[data-stil] .stil-schicht { display: block; }
-[data-stil="gameboy"] .stil-schicht { backdrop-filter: grayscale(1) contrast(1.05); background: #9bbc0f; mix-blend-mode: multiply; }
-[data-stil="gameboy"] [data-theme], [data-stil="gameboy"][data-theme] { --bg-0: #f4f4f4; --bg-1: #ececec; --bg-2: #fff; --bg-3: #ddd; --text-0: #111; --text-1: #1c1c1c; --text-2: #333; --text-3: #555; --cyan: #222; --cyan-glow: transparent; --cyan-border: #777; --cyan-border-strong: #222; --cyan-bg-soft: #e2e2e2; }
-[data-stil="gameboy"] .stil-schicht::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(15,56,15,.13) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(15,56,15,.13) 0 1px, transparent 1px 4px); }
-[data-stil="matrix"] [data-theme], [data-stil="matrix"][data-theme] { --bg-0: #000; --bg-1: #020602; --bg-2: #061006; --bg-3: #0a180a; --text-0: #c8ffc8; --text-1: #8df58d; --text-2: #5fd35f; --text-3: #3fa53f; --cyan: #33ff66; --cyan-glow: rgba(51,255,102,.45); --cyan-border: rgba(51,255,102,.28); --cyan-border-strong: rgba(51,255,102,.6); --cyan-bg-soft: rgba(51,255,102,.08); }
-[data-stil="matrix"] .stil-schicht { backdrop-filter: sepia(1) hue-rotate(70deg) saturate(2.2); background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
-[data-stil="papier"] [data-theme], [data-stil="papier"][data-theme] { --bg-0: #f3efe4; --bg-1: #f8f5ec; --bg-2: #fffdf6; --bg-3: #ebe5d5; --text-0: #14110b; --text-1: #29241a; --text-2: #4b4434; --text-3: #6b624e; --cyan: #9b1c1c; --cyan-glow: transparent; --cyan-border: rgba(20,17,11,.28); --cyan-border-strong: #14110b; --cyan-bg-soft: rgba(155,28,28,.07); }
-[data-stil="papier"] .stil-schicht { backdrop-filter: sepia(.35) saturate(.75); }
-[data-stil="neon"] [data-theme], [data-stil="neon"][data-theme] { --bg-0: #1a0933; --bg-1: #220c42; --bg-2: #2e1157; --bg-3: #3b176d; --text-0: #fff; --text-1: #ffe3f6; --text-2: #dcb6ef; --text-3: #b58ccd; --cyan: #ff5fc8; --cyan-glow: rgba(255,95,200,.55); --cyan-border: rgba(255,95,200,.32); --cyan-border-strong: rgba(255,95,200,.7); --cyan-bg-soft: rgba(255,95,200,.1); }
-[data-stil="neon"] .stil-schicht { background: linear-gradient(180deg, rgba(255,95,200,.10), rgba(255,170,60,.12)); }
-[data-stil="matrix"] :is(h1,h2,h3,p,a,button,span):not(.ava *) { font-family: 'JetBrains Mono', monospace !important; }
-[data-stil="papier"] :is(h1,h2,h3,p):not(.ava *) { font-family: Georgia, 'Times New Roman', serif !important; }
-
-/* Freie Farben nach Wunsch, gesetzt von der KI und vorher auf Kontrast geprüft */
-[data-stil="eigen"] [data-theme], [data-stil="eigen"][data-theme] { --bg-0: var(--e-hintergrund); --bg-1: color-mix(in srgb, var(--e-hintergrund) 60%, var(--e-flaeche)); --bg-2: var(--e-flaeche); --bg-3: color-mix(in srgb, var(--e-flaeche) 88%, var(--e-text)); --text-0: var(--e-text); --text-1: color-mix(in srgb, var(--e-text) 94%, var(--e-hintergrund)); --text-2: color-mix(in srgb, var(--e-text) 82%, var(--e-hintergrund)); --text-3: color-mix(in srgb, var(--e-text) 70%, var(--e-hintergrund)); --cyan: var(--e-akzent); --cyan-glow: color-mix(in srgb, var(--e-akzent) 40%, transparent); --cyan-border: color-mix(in srgb, var(--e-akzent) 35%, transparent); --cyan-border-strong: color-mix(in srgb, var(--e-akzent) 70%, transparent); --cyan-bg-soft: color-mix(in srgb, var(--e-akzent) 10%, transparent); }
-
 @media (prefers-reduced-motion: reduce) {
-  .ava-atmet, .ava-tanzt, .ava-wisch, .xr-code pre div { animation: none; }
-  .ava-wisch { display: none; }
+  .ava-atmet, .xr-code pre div { animation: none; }
 }
 @media (max-width: 640px) {
   .ava-blase.zu { --w: 160px; }

@@ -68,6 +68,9 @@ export default {
     }
   },
   projects: {
+    live: 'See it live',
+    details: 'More',
+    skip: 'Skip',
     title: 'Projects',
     subtitle: 'A selection of my previous work',
     eyebrow: '03 — Projects',

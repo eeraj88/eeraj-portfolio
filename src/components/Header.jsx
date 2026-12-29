@@ -136,7 +136,7 @@ function Header({ istDunkel, toggleDarkMode, scrollToSection, aboutRef, skillsRe
         </nav>
 
         {/* Actions - RIGHT */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifySelf: 'end' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifySelf: 'end', gridColumn: 3 }}>
           {/* Spotify */}
           <div style={{ position: 'relative' }}>
             <button

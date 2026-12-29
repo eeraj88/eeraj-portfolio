@@ -1,0 +1,77 @@
+.partikel { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.buehne { height: 230vh; height: 230svh; position: relative; }
+.buehne-fest { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.buehne-fest p { position: absolute; left: 24px; right: 24px; bottom: 13%; margin: 0; text-align: center; font: 600 clamp(1.7rem, 4.4vw, 3.6rem)/1.1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.03em; color: var(--text-0); }
+.buehne-fest em, .pk-titel em { font-style: normal; color: var(--cyan); }
+
+.pk-kopf { height: 190vh; height: 190svh; position: relative; }
+.pk-fest { position: sticky; top: 0; height: 100vh; height: 100svh; max-width: 1400px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.pk-titel { font: 600 clamp(3rem, 8.5vw, 7.5rem)/0.95 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.045em; margin: 0 0 20px; color: var(--text-0); }
+.pk-titel em { display: block; }
+.pk-fest > p { margin: 0; max-width: 30ch; font-size: 18px; line-height: 1.5; color: var(--text-1); }
+
+/* Leiste zum Springen, bleibt über den Karten stehen */
+.pk-leiste { position: sticky; top: 74px; z-index: 5; max-width: 1400px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; gap: 6px; align-items: center; height: 44px; }
+.pk-leiste::before { content: ""; position: absolute; inset: 0 16px; z-index: -1; border-radius: 13px; background: color-mix(in srgb, var(--bg-1) 88%, transparent); }
+.pk-leiste button { font: 500 14px 'Space Grotesk', system-ui, sans-serif; height: 38px; padding: 0 13px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--text-2); cursor: pointer; white-space: nowrap; transition: color .2s, background .2s; }
+.pk-leiste button:hover { color: var(--text-0); }
+.pk-leiste button[aria-current="true"] { background: var(--ton, var(--cyan)); color: #0b0b0b; font-weight: 600; }
+.pk-leiste .pk-weiter { margin-left: auto; border-color: var(--cyan-border-strong); color: var(--text-0); background: var(--bg-1); }
+.pk-leiste i { display: none; font-style: normal; }
+
+.pk-stapel { --oben: 156px; --h: calc(100vh - var(--oben) - 20px); max-width: 1400px; margin: 0 auto; padding: 38px 24px 0; }
+/* Die letzte Karte darf noch kurz stehen bleiben */
+.pk-stapel::after { content: ""; display: block; height: 22vh; }
+@supports (height: 1svh) { .pk-stapel { --h: calc(100svh - var(--oben) - 20px); } }
+.platz { position: sticky; top: var(--oben); height: var(--h); perspective: 1500px; }
+.platz + .platz { margin-top: 90px; }
+
+.karte { position: relative; height: 100%; border-radius: 28px; overflow: hidden; background: var(--grund); color: #fff; transform-origin: 50% 0; will-change: transform; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); box-shadow: 0 -18px 60px rgba(0,0,0,.45); }
+.karte::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--schatten, 0); pointer-events: none; }
+.karte-text { position: relative; z-index: 1; padding: clamp(24px, 3.6vw, 56px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 0; }
+.karte-text h3 { margin: 0; font: 700 clamp(2.4rem, 4.3vw, 4.4rem)/0.95 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.04em; color: var(--ton); }
+.karte-text h3 + small { display: block; margin-top: 12px; font: 500 clamp(1rem, 1.4vw, 1.25rem)/1.35 'Space Grotesk', system-ui, sans-serif; color: #fff; }
+.karte-text p { margin: 20px 0 0; max-width: 52ch; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.84); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.karte-technik { margin-top: 18px; font: 500 13px/1.6 'JetBrains Mono', monospace; color: rgba(255,255,255,.72); }
+.karte-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.karte-knoepfe > a, .karte-knoepfe > button { display: inline-flex; align-items: center; height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.4); background: none; color: #fff; font: 600 15px 'Space Grotesk', system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; }
+.karte-knoepfe > a.haupt { background: var(--ton); border-color: var(--ton); color: #0b0b0b; }
+.karte-knoepfe > a:hover, .karte-knoepfe > button:hover { transform: translateY(-2px); }
+.karte-knoepfe > :focus-visible, .pk-leiste button:focus-visible { outline: 3px solid var(--ton, var(--cyan)); outline-offset: 3px; }
+.karte-bild { position: relative; overflow: hidden; margin: 18px 18px 18px 0; border-radius: 16px; }
+.karte-bild img { position: absolute; left: 0; top: -4%; width: 100%; height: 108%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: translateY(var(--schub, 0%)) scale(var(--zoom, 1)); will-change: transform; }
+
+@media (max-width: 899px) {
+  .pk-leiste { padding: 0 12px; gap: 2px; top: 70px; }
+  .pk-leiste::before { inset: 0 8px; }
+  .pk-leiste button { padding: 0; width: 38px; }
+  .pk-leiste b { display: none; } .pk-leiste i { display: inline; }
+  .pk-leiste .pk-weiter { width: auto; padding: 0 12px; }
+  .pk-stapel { --oben: 136px; padding: 22px 12px 0; }
+  .platz + .platz { margin-top: 60px; }
+  .karte { grid-template: minmax(0, 1fr) auto / 1fr; border-radius: 22px; }
+  .karte-bild { grid-row: 1; margin: 10px 10px 0; }
+  .karte-text { justify-content: flex-start; padding: 18px 20px 76px; }
+  .karte-text h3 { font-size: clamp(2.1rem, 10vw, 3.2rem); }
+  .karte-text h3 + small { margin-top: 6px; }
+  .karte-text p { font-size: 15px; line-height: 1.5; margin-top: 12px; -webkit-line-clamp: 4; }
+  .karte-technik { margin-top: 10px; font-size: 12px; }
+  .karte-knoepfe { margin-top: 14px; gap: 8px; }
+  .karte-knoepfe > a, .karte-knoepfe > button { height: 44px; padding: 0 14px; }
+  .pk-fest { justify-content: flex-start; padding-top: 18vh; }
+  .buehne-fest p { bottom: 20%; }
+}
+@media (max-width: 899px) and (max-height: 700px) { .karte-technik { display: none; } .karte-text p { -webkit-line-clamp: 3; } }
+
+/* Sehr niedrige Fenster und "weniger Bewegung": normale Liste ohne Festhalten */
+@media (max-height: 559px) {
+  .pk-leiste { position: relative; top: 0; }
+  .platz { position: static; height: auto; } .karte { min-height: 380px; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buehne, .partikel { display: none; }
+  .pk-leiste { position: relative; top: 0; }
+  .pk-kopf, .pk-fest { height: auto; } .pk-fest { position: static; padding: 96px 24px 40px; }
+  .platz { position: static; height: auto; } .karte { min-height: min(620px, 84vh); transform: none !important; }
+}

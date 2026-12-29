@@ -2,25 +2,19 @@ import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { useLanguage } from '../../Context/LanguageContext'
 import { texte } from './texte'
 import { thema, themen, finde } from './wissen'
-import { spieleBeat } from './beat'
-import { pruefe } from './farben'
+import projekte from '../../data/projects'
+import { zuKarte } from '../../lib/stapel'
 import './avatar.css'
 
 const Roentgen = lazy(() => import('./Roentgen'))
 
 const BREITE = 54
-const START = ['warum', 'motorsport', 'projekte', 'beat']
+const START = { recruiter: ['warum', 'motorsport', 'wechsel', 'schief'], entwickler: ['raylead', 'knifflig', 'vorgehen', 'bot'] }
+const REIHE = { recruiter: ['profil', 'cv', 'kontakt'], entwickler: ['code', 'kontakt'] }
 const POSEN = ['blinzel', 'schau_l', 'schau_r', 'links', 'rechts', 'rede', 'daumen']
 const warte = ms => new Promise(r => setTimeout(r, ms))
 const ruhig = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const heim = () => document.documentElement.clientWidth - BREITE - 24
-
-const stilSetzen = (name, farben) => {
-  const wurzel = document.documentElement
-  if (name === 'original') delete wurzel.dataset.stil
-  else wurzel.dataset.stil = name
-  if (farben) Object.entries(farben).forEach(([k, v]) => wurzel.style.setProperty(`--e-${k}`, v))
-}
 
 // Neben das Ziel stellen, damit die Sprechblase nichts verdeckt. Ohne Platz: rechts unten
 const platzNeben = r => {
@@ -41,22 +35,19 @@ export default function Avatar() {
   const [pose, setPose] = useState('idle')
   const [frage, setFrage] = useState('')
   const [eingabe, setEingabe] = useState('')
-  const [vorschlaege, setVorschlaege] = useState(START)
-  const [karte, setKarte] = useState(null) // profil, stil, cv
+  const [vorschlaege, setVorschlaege] = useState(START.recruiter)
+  const [rolle, setRolle] = useState('recruiter')
+  const [karte, setKarte] = useState(null) // profil, cv
   const [denkt, setDenkt] = useState(false)
   const [vonKi, setVonKi] = useState(false)
-  const [tanzt, setTanzt] = useState(false)
   const [schritt, setSchritt] = useState(0)
   const [ziel, setZiel] = useState(null)
   const [licht, setLicht] = useState(null)
   const [stimme, setStimme] = useState(false)
   const [kopiert, setKopiert] = useState(false)
-  const [stil, setStil] = useState('original')
-  const [blitz, setBlitz] = useState(false)
   const nr = useRef(0) // laufende Frage, ältere Antworten werden verworfen
   const kiAus = useRef(false)
   const verlauf = useRef([])
-  const beat = useRef(null)
   const spricht = getippt < satz.length && ansicht !== 'zu'
 
   // Bilder vorladen, damit beim Blinzeln nichts flackert
@@ -135,29 +126,18 @@ export default function Avatar() {
     const r = document.querySelector(wahl)?.getBoundingClientRect()
     if (!r) return
     setZiel(wahl)
-    window.scrollTo({ top: r.top + window.scrollY - 90, behavior: ruhig() ? 'instant' : 'smooth' })
+    const karte = projekte.findIndex(p => wahl === `[data-projekt="${p.id}"]`)
+    if (karte >= 0) zuKarte(karte)
+    else window.scrollTo({ top: r.top + window.scrollY - 90, behavior: ruhig() ? 'instant' : 'smooth' })
     beame(platzNeben(r))
   }
-
-  const stoppBeat = () => { beat.current?.(); beat.current = null }
-
-  const umbauen = async (neu, farben) => {
-    if (blitz) return
-    setBlitz(true)
-    await warte(ruhig() ? 0 : 450)
-    stilSetzen(neu, farben); setStil(neu)
-    await warte(ruhig() ? 0 : 550)
-    setBlitz(false)
-  }
-  useEffect(() => () => { stilSetzen('original'); beat.current?.() }, [])
 
   const mach = ([was, wert]) => {
     if (was === 'projekt') zeige(`[data-projekt="${wert}"]`)
     if (was === 'kontakt') zeige('[data-quelle="Contact.jsx"]')
     if (was === 'roentgen') setAnsicht('roentgen')
-    if (was === 'farben') umbauen('eigen', wert)
-    if (was === 'beat') { stoppBeat(); setTanzt(true); beat.current = spieleBeat(() => setTanzt(false)) }
-    if (['profil', 'stil', 'cv'].includes(was)) setKarte(was)
+    if (was === 'kommentare') zeige('[data-quelle="Testimonials.jsx"]')
+    if (['profil', 'cv'].includes(was)) setKarte(was)
   }
 
   const vorher = text => {
@@ -168,7 +148,7 @@ export default function Avatar() {
   const antworte = (txt, weiter, tu) => {
     setDenkt(false); setVorschlaege(weiter); sprich(txt, stimme)
     if (tu) mach(tu)
-    if (!['projekt', 'kontakt'].includes(tu?.[0])) beame(heim())
+    if (!['projekt', 'kontakt', 'kommentare'].includes(tu?.[0])) beame(heim())
   }
   const zumThema = id => { const x = thema(id); vorher(x.frage[language]); antworte(x.antwort[language], x.weiter, x.tu) }
 
@@ -189,11 +169,9 @@ export default function Avatar() {
           const d = await r.json()
           if (meine !== nr.current) return
           verlauf.current = [...verlauf.current, { frage: gefragt, antwort: d.antwort }].slice(-3)
-          const farben = d.aktion === 'farben' && pruefe(d.farben)
-          const tu = d.aktion === 'keine' || (d.aktion === 'projekt' && !d.wert) ? null
-            : d.aktion === 'farben' ? (farben ? ['farben', farben] : ['stil', '']) : [d.aktion, d.wert]
+          const tu = d.aktion === 'keine' || (d.aktion === 'projekt' && !d.wert) ? null : [d.aktion, d.wert]
           setVonKi(true)
-          return antworte(d.antwort, finde(gefragt, language)?.weiter || START, tu)
+          return antworte(d.antwort, finde(gefragt, language)?.weiter || START[rolle], tu)
         }
       } catch { /* weiter ohne KI */ }
       if (meine !== nr.current) return
@@ -210,10 +188,10 @@ export default function Avatar() {
     sprich(txt, stimme); zeige(wahl)
   }
 
-  const chat = () => { vorher(''); antworte(t.start, START) }
+  const chat = () => { vorher(''); antworte(t.start, START[rolle]) }
   const schliessen = () => {
     nr.current++
-    window.speechSynthesis?.cancel(); beat.current?.(); beat.current = null
+    window.speechSynthesis?.cancel()
     setAnsicht('zu'); setSatz(''); setZiel(null); setDenkt(false); setX(heim())
   }
   const beimOeffnen = useCallback(() => setSatz(''), [])
@@ -230,13 +208,11 @@ export default function Avatar() {
   }
 
   const daumen = karte === 'profil' || (ansicht === 'tour' && schritt === t.tour.length - 1)
-  const bild = denkt ? 'schau_l' : blitz ? 'links' : spricht && Math.floor(getippt / 9) % 2 ? 'rede' : pose !== 'idle' ? pose : daumen ? 'daumen' : 'idle'
+  const bild = denkt ? 'schau_l' : spricht && Math.floor(getippt / 9) % 2 ? 'rede' : pose !== 'idle' ? pose : daumen ? 'daumen' : 'idle'
   const amStart = ansicht === 'chat' && !frage
 
   return (
     <>
-      <div className="stil-schicht" aria-hidden="true" />
-      {blitz && <div className="ava-wisch" aria-hidden="true" />}
       {licht && <div className="ava-licht" style={licht} aria-hidden="true" />}
       {ansicht === 'roentgen' && <Suspense fallback={null}><Roentgen t={t} sprache={language} ende={schliessen} beimOeffnen={beimOeffnen} /></Suspense>}
 
@@ -262,24 +238,20 @@ export default function Avatar() {
                   </>
                 )}
                 {karte === 'cv' && <div className="ava-fuss"><a className="ava-haupt" href="/Eeraj_Jan_CV.pdf" target="_blank" rel="noreferrer">{t.cv}</a></div>}
-                {karte === 'stil' && (
-                  <div className="ava-stile">
-                    {Object.entries(t.stile).map(([k, name]) => <button key={k} type="button" aria-pressed={stil === k} onClick={() => umbauen(k)}>{name}</button>)}
+                {amStart && (
+                  <div className="ava-rollen">
+                    {Object.entries(t.rollen).map(([k, name]) => <button key={k} type="button" aria-pressed={rolle === k} onClick={() => { setRolle(k); setVorschlaege(START[k]) }}>{name}</button>)}
                   </div>
                 )}
-                {stil === 'eigen' && karte !== 'stil' && <div className="ava-stile"><button type="button" onClick={() => umbauen('original')}>{t.stile.original}</button></div>}
-                {tanzt && <div className="ava-stile"><button type="button" onClick={stoppBeat}>{t.stopp}</button></div>}
                 {!denkt && <div className="ava-chips">{vorschlaege.map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{thema(id).frage[language]}</button>)}</div>}
                 <form className="ava-eingabe" onSubmit={e => { e.preventDefault(); fragen(eingabe) }}>
                   <input value={eingabe} onChange={e => setEingabe(e.target.value)} placeholder={t.platzhalter} aria-label={t.platzhalter} maxLength={500} enterKeyHint="send" autoComplete="off" />
                   <button type="submit" aria-label={t.senden}>➜</button>
                 </form>
-                {amStart && (
-                  <div className="ava-knoepfe">
-                    <button type="button" onClick={() => tour(0)}>{t.knoepfe.tour}</button>
-                    {['profil', 'code', 'stil'].map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{t.knoepfe[id]}</button>)}
-                  </div>
-                )}
+                <div className="ava-knoepfe">
+                  {amStart && <button type="button" onClick={() => tour(0)}>{t.knoepfe.tour}</button>}
+                  {REIHE[rolle].filter(id => id !== karte).map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{t.knoepfe[id]}</button>)}
+                </div>
               </>
             )}
             {ansicht === 'tour' && (
@@ -293,7 +265,7 @@ export default function Avatar() {
         )}
         <button type="button" className={`ava-figur${beamt ? ' beamt' : ''}`} aria-label={t.oeffnen} aria-expanded={ansicht !== 'zu'} style={{ left: x }}
           onClick={() => ansicht === 'zu' ? chat() : schliessen()}>
-          <img src={`/avatar/${bild}.webp`} alt="" className={tanzt ? 'ava-tanzt' : 'ava-atmet'} draggable="false" />
+          <img src={`/avatar/${bild}.webp`} alt="" className="ava-atmet" draggable="false" />
         </button>
       </div>
     </>

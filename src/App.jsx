@@ -10,6 +10,8 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollIndikator from './components/ScrollIndikator'
 import Avatar from './components/Avatar'
+import Partikel from './components/Partikel'
+import Buehne from './components/Buehne'
 import CursorGlow from './components/CursorGlow'
 import { ThemeProvider, useTheme } from './Context/ThemeContext'
 import { LanguageProvider } from './Context/LanguageContext'
@@ -54,11 +56,12 @@ function AppContent() {
   }, [])
 
   return (
-    <div className="min-h-screen transition-colors duration-500 relative overflow-hidden" style={{ background: 'var(--bg-1)', color: 'var(--text-1)' }} data-theme={istDunkel ? 'dark' : 'light'}>
+    <div className="min-h-screen transition-colors duration-500 relative" style={{ background: 'var(--bg-1)', color: 'var(--text-1)', overflowX: 'clip' }} data-theme={istDunkel ? 'dark' : 'light'}>
 
       {/* Cyberpunk FX — grid, cursor, progress in both modes; vignette dark-only */}
       <div className="fx-grid"></div>
       {istDunkel && <div className="fx-vignette"></div>}
+      <Partikel istDunkel={istDunkel} />
       <CursorGlow />
       <div id="scroll-progress"></div>
 
@@ -77,6 +80,8 @@ function AppContent() {
         />
 
         <div data-quelle="Hero.jsx"><Hero /></div>
+
+        <div data-quelle="Buehne.jsx"><Buehne /></div>
 
         <div data-quelle="GameTeaser.jsx"><GameTeaser /></div>
 

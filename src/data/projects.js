@@ -1,6 +1,7 @@
 const projects = [
   {
     id: 11,
+    kurz: "Hidden Word", ton: "#ffb53a", grund: "#2b1a10", fokus: "50% 40%",
     titel: "Hidden Word – Multiplayer-Wortspiel mit KI",
     titelEn: "Hidden Word – Multiplayer Word Game with AI",
     beschreibung: "Partyspiel für 2 bis 10 Leute, direkt im Browser. Einer kennt das geheime Wort und gibt Hinweise aus einem Wort. Eine KI bewertet jeden Hinweis von 0 bis 100 %, ab 80 % dürfen alle raten. Dazu ein Tageswort, ein Solo-Modus und 14 Sprachen. Idee, Design, Entwicklung und Betrieb kommen von mir.",
@@ -12,6 +13,7 @@ const projects = [
   },
   {
     id: 12,
+    kurz: "Room 317", ton: "#ff5a45", grund: "#120c0c", fokus: "45% 50%",
     titel: "Room 317 – Horrorspiel",
     titelEn: "Room 317 – Horror Game",
     beschreibung: "Mitternacht, du liegst im Krankenhausbett und kannst dich nur umsehen und einen Knopf drücken. Leute kommen ans Bett, und nicht alle sind Menschen. Wer den Falschen durchlässt, überlebt die Nacht nicht. Sie dauert etwa 3 Minuten, bis 6 Uhr musst du durchhalten. Kostenlos direkt im Browser spielbar, am besten mit Kopfhörern. Achtung: Es gibt Schreckmomente und laute Geräusche.",
@@ -23,6 +25,7 @@ const projects = [
   },
   {
     id: 8,
+    kurz: "RAYLEAD", ton: "#f0c808", grund: "#15155e", fokus: "70% 50%",
     titel: "RAYLEAD Engine",
     beschreibung: "Findet Bauprojekte für den B2B-Vertrieb, bevor sie vergeben sind. Die Pipeline durchsucht 12 Quellen, bewertet jeden Treffer mit KI (HOT, WARM, COLD) und recherchiert zu den besten Leads die Ansprechpartner. Der Vertrieb sieht alles in einem Cockpit, live während der Suche.",
     beschreibungEn: "Finds construction projects for B2B sales before they are awarded. The pipeline searches 12 sources, scores every hit with AI (HOT, WARM, COLD) and researches contacts for the best leads. Sales sees everything in one cockpit, live while the search runs.",
@@ -34,6 +37,7 @@ const projects = [
   },
   {
     id: 6,
+    kurz: "Voice-to-CRM", ton: "#35e0c0", grund: "#06332f", fokus: "50% 45%",
     titel: "Voice-to-CRM KI App",
     titelEn: "Voice-to-CRM AI App",
     beschreibung: "Für den Außendienst: Nach dem Termin kurz reinsprechen statt abends Berichte tippen. Die App schreibt mit, zieht Kunde, Stimmung und nächste Schritte heraus und schickt alles ans CRM.",
@@ -46,6 +50,7 @@ const projects = [
   },
   {
     id: 10,
+    kurz: "Promoto", ton: "#ff8552", grund: "#17120f", fokus: "50% 50%",
     titel: "Promoto – Webinar-Promotion automatisch",
     titelEn: "Promoto – Automated Webinar Promotion",
     beschreibung: "Ein Briefing rein, ein fertiges Kampagnenpaket raus: drei Marketing-Ansätze, LinkedIn-Anzeigen, E-Mail-Serie und Grafiken. Den Ablauf steuert n8n, die Texte schreibt Claude, und alles landet sortiert in Google Drive.",
@@ -57,6 +62,7 @@ const projects = [
   },
   {
     id: 9,
+    kurz: "Eeraj World", ton: "#4fdcf2", grund: "#0c1a2c", fokus: "50% 45%",
     titel: "Eeraj World – Portfolio als Spiel",
     titelEn: "Eeraj World – Portfolio as a Game",
     beschreibung: "Mein Portfolio als Pixel-Art-Spiel: Du läufst durch ein Raumschiff mit Kino, Cockpit, Bibliothek und einem Musikraum mit spielbarem Klavier. Alle Sprites habe ich selbst erstellt.",
