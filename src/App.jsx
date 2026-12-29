@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import GameTeaser from './components/GameTeaser'
 import About from './components/About'
+import Video from './components/Video'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Testimonials from './components/Testimonials'
@@ -88,6 +89,8 @@ function AppContent() {
         <div ref={aboutRef} data-quelle="About.jsx">
           <About />
         </div>
+
+        <div data-quelle="Video.jsx"><Video /></div>
 
         <div ref={skillsRef} data-quelle="Skills.jsx">
           <Skills />

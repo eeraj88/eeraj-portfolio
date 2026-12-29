@@ -1,5 +1,3 @@
-import { useContext, useState } from 'react'
-import { ThemeContext } from '../Context/ThemeContext'
 import { useLanguage } from '../Context/LanguageContext'
 import translationsDe from '../translations/de'
 import translationsEn from '../translations/en'
@@ -10,13 +8,8 @@ const translations = {
 }
 
 function About() {
-  const { istDunkel } = useContext(ThemeContext)
   const { language } = useLanguage()
   const t = translations[language]
-
-  // Vorstellungsvideo: YouTube wird erst beim Klick geladen
-  const youtubeVideoId = 'NGS0H2DRKo8'
-  const [videoAn, setVideoAn] = useState(false)
 
   const stats = [
     { value: '10+', label: t.about.statsLabels[0] },
@@ -39,34 +32,11 @@ function About() {
 
         {/* About Grid */}
         <div className="about-grid">
-          {/* Video: Foto als Startbild, Klick startet den Film */}
-          <div className="about-video reveal">
-            {videoAn ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?autoplay=1&rel=0&playsinline=1`}
-                title={t.about.videoTitle}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            ) : (
-              <button type="button" className="about-play" onClick={() => setVideoAn(true)} aria-label={t.about.videoTitle}>
-                <img src="/Neues Header Bild.jpg" alt="" />
-                <span className="about-play-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                </span>
-                <span className="about-play-text">{t.about.videoLabel}</span>
-              </button>
-            )}
-          </div>
-
           {/* Body - NEUES DESIGN Styling */}
           <div className="about-body reveal">
             <h3>{t.about.heading}</h3>
 
-            <p>{t.about.body1}</p>
-
-            <p>{t.about.body2}</p>
+            <p style={{ maxWidth: '72ch' }}>{t.about.body1}</p>
 
             <p className="about-now"><span>{t.about.nowLabel}</span> {t.about.now}</p>
 
@@ -172,66 +142,7 @@ function About() {
           text-shadow: 0 0 24px var(--cyan-glow);
         }
 
-        .about-grid {
-          display: grid;
-          grid-template-columns: 320px 1fr;
-          gap: 64px;
-          align-items: start;
-        }
-        @media (max-width: 820px) {
-          .about-grid { grid-template-columns: 1fr; gap: 40px; }
-          .about-video { max-width: 320px; justify-self: center; }
-        }
-
-        .about-video {
-          width: 100%;
-          aspect-ratio: 9 / 16;
-          border-radius: var(--r-lg, 16px);
-          overflow: hidden;
-          position: relative;
-          border: 1px solid rgba(34,211,238,0.55);
-          box-shadow:
-            0 0 0 1px rgba(34,211,238,0.2),
-            0 0 24px rgba(34,211,238,0.35),
-            0 0 60px rgba(34,211,238,0.15),
-            0 8px 40px rgba(0,0,0,0.6);
-          animation: videoGlow 3s ease-in-out infinite;
-        }
-        @keyframes videoGlow {
-          0%,100% { box-shadow: 0 0 0 1px rgba(34,211,238,0.2), 0 0 24px rgba(34,211,238,0.35), 0 0 60px rgba(34,211,238,0.15), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.55); }
-          50%      { box-shadow: 0 0 0 1px rgba(34,211,238,0.3), 0 0 36px rgba(34,211,238,0.5),  0 0 80px rgba(34,211,238,0.22), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.75); }
-        }
-        .about-video img { width: 100%; height: 100%; object-fit: cover; object-position: 48% center; display: block; }
-        .about-video iframe { width: 100%; height: 100%; border: 0; display: block; }
-        .about-play {
-          position: relative; display: block; width: 100%; height: 100%;
-          padding: 0; border: 0; background: none; cursor: pointer;
-        }
-        .about-play::after {
-          content: ""; position: absolute; inset: 0;
-          background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.75) 100%);
-        }
-        .about-play-icon {
-          position: absolute; top: 74%; left: 50%; z-index: 1;
-          width: 72px; height: 72px; margin: -36px 0 0 -36px; padding-left: 4px;
-          display: flex; align-items: center; justify-content: center;
-          border-radius: 50%; background: #22d3ee; color: #05070a;
-          box-shadow: 0 0 32px rgba(34,211,238,0.6);
-          transition: transform 0.25s;
-        }
-        .about-play:hover .about-play-icon { transform: scale(1.08); }
-        .about-play:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
-        .about-play-text {
-          position: absolute; left: 16px; right: 16px; bottom: 20px; z-index: 1;
-          color: #fff; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; text-align: center;
-        }
-        .about-video::before {
-          content: ""; position: absolute; inset: 0;
-          border-radius: var(--r-lg, 16px);
-          pointer-events: none;
-          box-shadow: inset 0 0 0 1px rgba(34,211,238,0.25);
-          z-index: 2;
-        }
+        .about-grid { display: block; }
 
         .about-body h3 {
           font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);

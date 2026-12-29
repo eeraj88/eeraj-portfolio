@@ -96,10 +96,10 @@ function Projects() {
 
   return (
     <section id="projects" style={{ position: 'relative' }}>
-      <div className="pk-kopf" data-formen="radar,mikro,rakete" data-seite="rechts">
+      <div className="pk-kopf" data-formen="auto,code" data-seite="rechts">
         <div className="pk-fest">
           <h2 className="pk-titel">{t.projects.headingPre}<em>{t.projects.title}</em></h2>
-          <p>{t.projects.subtitle}</p>
+          <div className="pk-worte">{t.projects.worte.map((w, i) => <p key={i} data-wort={i}>{w}</p>)}</div>
         </div>
       </div>
 

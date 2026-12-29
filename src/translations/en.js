@@ -30,8 +30,8 @@ export default {
     subtitle: 'Digital Creative & Frontend Developer',
     intro: 'Passionate developer focused on modern web technologies and AI-driven automation.',
     heading: 'Sales meets Tech.',
-    body1: 'I worked in B2B sales for more than ten years, mostly in automotive and motorsport, with customers such as Skoda Motorsport. After that I went all in on AI, web development and digital marketing.',
-    body2: 'Today I combine both: I know where sales teams get stuck, and I build the solution myself. For example an automated lead search, or an app that turns spoken visit reports into CRM entries.',
+    body1: 'For more than ten years I saw where sales gets stuck, with customers such as Skoda Motorsport. Today I build the solution myself: an automated lead search, or an app that turns spoken visit reports into CRM entries.',
+    video: ['Rather', 'watch?', 'I’ll introduce myself in a short video.'],
     videoLabel: 'Get to know me',
     videoTitle: 'Play video: Eeraj introduces himself',
     nowLabel: 'Right now:',
@@ -68,6 +68,7 @@ export default {
     }
   },
   projects: {
+    worte: ['From sales in motorsport …', '… to my own apps and games.'],
     live: 'See it live',
     details: 'More',
     skip: 'Skip',
