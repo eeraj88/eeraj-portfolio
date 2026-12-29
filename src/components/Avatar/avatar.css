@@ -14,7 +14,7 @@
   box-shadow: 0 16px 50px rgba(0,0,0,0.55); font-family: 'Space Grotesk', system-ui, sans-serif;
   transition: left var(--ms) linear;
 }
-.ava-blase.zu { width: 230px; --w: 230px; padding: 12px 14px; pointer-events: none; }
+.ava-blase.zu { --w: 230px; padding: 12px 14px; pointer-events: none; }
 @media (max-width: 640px) { .ava-blase:not(.zu) { left: 12px; } }
 .ava-blase button, .ava-blase a { font: inherit; cursor: pointer; color: inherit; }
 .ava-kopf { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
