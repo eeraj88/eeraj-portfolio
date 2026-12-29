@@ -9,7 +9,7 @@ import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollIndikator from './components/ScrollIndikator'
-import PokemonBuddy from './components/PokemonBuddy'
+import Avatar from './components/Avatar'
 import CursorGlow from './components/CursorGlow'
 import { ThemeProvider, useTheme } from './Context/ThemeContext'
 import { LanguageProvider } from './Context/LanguageContext'
@@ -76,34 +76,34 @@ function AppContent() {
           scrollToSection={scrollToSection}
         />
 
-        <Hero />
+        <div data-quelle="Hero.jsx"><Hero /></div>
 
-        <GameTeaser />
+        <div data-quelle="GameTeaser.jsx"><GameTeaser /></div>
 
-        <div ref={aboutRef}>
+        <div ref={aboutRef} data-quelle="About.jsx">
           <About />
         </div>
 
-        <div ref={skillsRef}>
+        <div ref={skillsRef} data-quelle="Skills.jsx">
           <Skills />
         </div>
 
-        <div ref={projectsRef}>
+        <div ref={projectsRef} data-quelle="Projects.jsx">
           <Projects />
         </div>
 
-        <div ref={testimonialsRef}>
+        <div ref={testimonialsRef} data-quelle="Testimonials.jsx">
           <Testimonials />
         </div>
 
-        <div ref={contactsRef}>
+        <div ref={contactsRef} data-quelle="Contact.jsx">
           <Contact />
         </div>
 
-        <Footer />
+        <div data-quelle="Footer.jsx"><Footer /></div>
       </div>
 
-      <PokemonBuddy />
+      <Avatar />
     </div>
   )
 }

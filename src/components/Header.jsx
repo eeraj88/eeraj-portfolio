@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import Leaderboard from './Leaderboard'
 import { AnimatedThemeToggler } from './ui/AnimatedThemeToggler'
 import { useLanguage } from '../Context/LanguageContext'
 import translationsDe from '../translations/de'
@@ -97,7 +96,7 @@ function Header({ istDunkel, toggleDarkMode, scrollToSection, aboutRef, skillsRe
   }
 
   return (
-    <header style={{
+    <header data-quelle="Header.jsx" style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 60,
       padding: '14px 0',
       background: isScrolled
@@ -138,8 +137,6 @@ function Header({ istDunkel, toggleDarkMode, scrollToSection, aboutRef, skillsRe
 
         {/* Actions - RIGHT */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', justifySelf: 'end' }}>
-          <Leaderboard isNav={true} iconOnly={true} />
-
           {/* Spotify */}
           <div style={{ position: 'relative' }}>
             <button

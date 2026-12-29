@@ -48,6 +48,7 @@ function ProjectCard({ projekt, onClick, detailsLabel, wipLabel, language }) {
   const [hov, setHov] = useState(false)
   return (
     <div
+      data-projekt={projekt.id}
       onClick={() => onClick(projekt)}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
