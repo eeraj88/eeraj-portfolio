@@ -1,7 +1,7 @@
 import { useLanguage } from '../Context/LanguageContext'
 import translationsDe from '../translations/de'
 import translationsEn from '../translations/en'
-import { badges, weitere } from '../data/zertifikate'
+import { badges } from '../data/zertifikate'
 
 const translations = {
   de: translationsDe,
@@ -101,22 +101,12 @@ function About() {
               ))}
             </div>
 
-            <h4 className="zert-titel">{t.about.zertifikate}</h4>
-            <ul className="badges">
-              {badges.map(z => (
-                <li key={z.name}>
-                  <a href={z.ziel} target="_blank" rel="noreferrer">
-                    <span><img src={z.grafik} alt="" loading="lazy" /></span>
-                    <b>{z.name}</b>
-                    <small>{(language === 'en' && z.vonEn) || z.von}</small>
-                    <em>{z.ansehen ? t.about.ansehen : t.about.pruefen} ↗</em>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ul className="zert">
-              {weitere.map(z => <li key={z.name}><b>{(language === 'en' && z.nameEn) || z.name}</b><small>{(language === 'en' && z.vonEn) || z.von}</small></li>)}
-            </ul>
+            <div className="badges">
+              {badges.map(z => {
+                const titel = `${z.name}, ${(language === 'en' && z.vonEn) || z.von}`
+                return <a key={z.name} href={z.ziel} target="_blank" rel="noreferrer" title={titel}><img src={z.grafik} alt={titel} loading="lazy" /></a>
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -179,21 +169,12 @@ function About() {
 
         .zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
         @media (max-width: 640px) { .zahlen { grid-template-columns: 1fr; gap: 10px; } }
-        .zert-titel { margin: 36px 0 14px; font: 600 18px 'Space Grotesk', system-ui, sans-serif; color: var(--text-0); }
-        .badges, .zert { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .badges a { display: flex; flex-direction: column; align-items: center; height: 100%; box-sizing: border-box; padding: 26px 20px 22px; text-align: center; text-decoration: none; border-radius: 16px; border: 1px solid var(--cyan-border); background: var(--bg-2); transition: border-color .3s, translate .3s, box-shadow .3s; }
-        .badges a:hover { border-color: var(--cyan-border-strong); translate: 0 -3px; box-shadow: var(--glow-sm); }
+        .badges { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+        .badges a { display: block; border-radius: 6px; transition: translate .2s, box-shadow .2s; }
+        .badges img { display: block; height: 64px; width: auto; border-radius: 6px; }
+        .badges a:hover { translate: 0 -3px; box-shadow: 0 0 18px var(--cyan-glow); }
         .badges a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-        .badges span { display: flex; align-items: center; justify-content: center; height: 170px; margin-bottom: 18px; }
-        .badges img { max-width: 100%; max-height: 100%; border-radius: 6px; transition: scale .3s; }
-        .badges a:hover img { scale: 1.04; }
-        .badges b, .zert b { display: block; font-size: 17px; font-weight: 500; color: var(--text-0); }
-        .badges small, .zert small { display: block; margin-top: 3px; font-size: 14px; color: var(--text-2); }
-        .badges em { margin-top: 10px; font-style: normal; font-size: 14px; color: var(--cyan); }
-        .zert { margin-top: 24px; }
-        .zert li { padding-left: 14px; border-left: 2px solid var(--cyan-border-strong); }
-        .zert b { font-size: 16px; }
-        @media (max-width: 760px) { .badges, .zert { grid-template-columns: 1fr; } .badges span { height: 150px; } }
+        @media (max-width: 640px) { .badges { gap: 8px; } .badges img { height: 50px; } }
         .about-tags {
           display: flex; flex-wrap: wrap; gap: 10px;
           margin: 28px 0 36px;
