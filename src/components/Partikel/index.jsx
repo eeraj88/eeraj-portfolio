@@ -111,7 +111,7 @@ export default function Partikel({ istDunkel }) {
       // solange der Bereich noch nicht oder nicht mehr steht, wandert die Form mit ihm
       const r = m.el.getBoundingClientRect()
       const versatz = r.top > 0 ? r.top : Math.min(0, r.bottom - hoehe)
-      if (m.form === 'bot') return [breite / 2 - 51, 58 - hoehe / 2, 27, 0.3]
+      if (m.form === 'bot') return breite < 700 ? [breite / 2 - 51, 58 - hoehe / 2, 27, 0.3] : [breite / 2 - 60, 76 - hoehe / 2, 36, 0.3]
       if (m.form === 'netz') return [0, hoehe * 0.09 - versatz, klein, 0.95]
       if (m.form === 'name') return [0, hoehe * 0.06 - versatz, Math.min(breite * 0.43, 720), 1]
       return [0, hoehe * 0.09 - versatz, klein, 1]

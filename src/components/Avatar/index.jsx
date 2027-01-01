@@ -10,19 +10,21 @@ import './avatar.css'
 
 const Roentgen = lazy(() => import('./Roentgen'))
 
-const BREITE = 54
-const START = { recruiter: ['warum', 'motorsport', 'wechsel', 'schief'], entwickler: ['raylead', 'knifflig', 'vorgehen', 'bot'] }
-const REIHE = { recruiter: ['profil', 'cv', 'kontakt'], entwickler: ['code', 'kontakt'] }
+// Am Computer größer als am Handy
+const gross = () => window.innerWidth >= 700
+const hoehe = () => gross() ? 140 : 104
+const breite = () => gross() ? 72 : 54
+const START = ['aktuell', 'suche', 'hobbys']
 const GESTEN = ['kratzen', 'denker', 'arme', 'uhr', 'strecken', 'tippen', 'kaffee', 'winken']
 const warte = ms => new Promise(r => setTimeout(r, ms))
 const ruhig = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const heim = () => document.documentElement.clientWidth - BREITE - 24
+const heim = () => document.documentElement.clientWidth - breite() - 24
 
 // Neben das Ziel stellen, damit die Sprechblase nichts verdeckt. Ohne Platz: rechts unten
 const platzNeben = r => {
   const blase = 380
-  if (r.right + blase + 12 <= window.innerWidth) return r.right + blase / 2 + 12 - BREITE / 2
-  if (r.left - blase - 12 >= 0) return r.left - blase / 2 - 12 - BREITE / 2
+  if (r.right + blase + 12 <= window.innerWidth) return r.right + blase / 2 + 12 - breite() / 2
+  if (r.left - blase - 12 >= 0) return r.left - blase / 2 - 12 - breite() / 2
   return heim()
 }
 
@@ -38,8 +40,7 @@ export default function Avatar() {
   const [geste, setGeste] = useState(null)
   const [frage, setFrage] = useState('')
   const [eingabe, setEingabe] = useState('')
-  const [vorschlaege, setVorschlaege] = useState(START.recruiter)
-  const [rolle, setRolle] = useState('recruiter')
+  const [vorschlaege, setVorschlaege] = useState(START)
   const [karte, setKarte] = useState(null) // profil, cv
   const [denkt, setDenkt] = useState(false)
   const [vonKi, setVonKi] = useState(false)
@@ -85,8 +86,7 @@ export default function Avatar() {
         }
         const w = Math.random()
         if (w < 0.55) kurz('blinzel', 140)
-        else if (w < 0.8) kurz(Math.random() < 0.6 ? 'schau_l' : 'schau_r', 1100)
-        else kurz(Math.random() < 0.7 ? 'links' : 'rechts', 1700)
+        else kurz(Math.random() < 0.6 ? 'schau_l' : 'schau_r', 1100)
       }, 1300 + Math.random() * 1500)
     }
     naechste()
@@ -178,7 +178,7 @@ export default function Avatar() {
           verlauf.current = [...verlauf.current, { frage: gefragt, antwort: d.antwort }].slice(-3)
           const tu = d.aktion === 'keine' || (d.aktion === 'projekt' && !d.wert) ? null : [d.aktion, d.wert]
           setVonKi(true)
-          return antworte(d.antwort, finde(gefragt, language)?.weiter || START[rolle], tu)
+          return antworte(d.antwort, finde(gefragt, language)?.weiter || START, tu)
         }
       } catch { /* weiter ohne KI */ }
       if (meine !== nr.current) return
@@ -195,7 +195,7 @@ export default function Avatar() {
     sprich(txt, stimme); zeige(wahl)
   }
 
-  const chat = () => { vorher(''); antworte(t.start, START[rolle]) }
+  const chat = () => { vorher(''); antworte(t.start, START) }
   const schliessen = () => {
     nr.current++
     window.speechSynthesis?.cancel()
@@ -214,10 +214,10 @@ export default function Avatar() {
     try { await navigator.clipboard.writeText(t.profil); setKopiert(true); setTimeout(() => setKopiert(false), 2000) } catch { /* Text bleibt markierbar */ }
   }
 
-  const daumen = karte === 'profil' || (ansicht === 'tour' && schritt === t.tour.length - 1)
+  const fertig = karte === 'profil' || (ansicht === 'tour' && schritt === t.tour.length - 1)
   const gruss = ansicht === 'zu' && satz !== ''
-  // Was er gerade tut, geht vor: nachdenken, grüßen, Daumen hoch. Sonst die zufällige Geste
-  const jetzt = denkt ? 'denker' : gruss || (ansicht === 'chat' && !frage && spricht) ? 'winken' : daumen ? 'daumen' : geste
+  // Was er gerade tut, geht vor: nachdenken, grüßen, sich freuen. Sonst die zufällige Geste
+  const jetzt = denkt ? 'denker' : gruss || (ansicht === 'chat' && !frage && spricht) ? 'winken' : fertig ? 'freuen' : geste
   const gesicht = !denkt && spricht && Math.floor(getippt / 9) % 2 ? 'rede' : pose
   const amStart = ansicht === 'chat' && !frage
 
@@ -228,7 +228,7 @@ export default function Avatar() {
 
       <div className="ava">
         {satz && (
-          <div className={`ava-blase ${ansicht}`} style={{ '--x': `${x + BREITE / 2}px` }}>
+          <div className={`ava-blase ${ansicht}`} style={{ '--x': `${x + breite() / 2}px` }}>
             {ansicht !== 'zu' && (
               <div className="ava-kopf">
                 {!amStart && <button type="button" onClick={chat}>‹ {t.zurueck}</button>}
@@ -249,19 +249,26 @@ export default function Avatar() {
                 )}
                 {karte === 'cv' && <div className="ava-fuss"><a className="ava-haupt" href="/Eeraj_Jan_CV.pdf" target="_blank" rel="noreferrer">{t.cv}</a></div>}
                 {amStart && (
-                  <div className="ava-rollen">
-                    {Object.entries(t.rollen).map(([k, name]) => <button key={k} type="button" aria-pressed={rolle === k} onClick={() => { setRolle(k); setVorschlaege(START[k]) }}>{name}</button>)}
-                  </div>
+                  <>
+                    <div className="ava-info">
+                      {t.info.map(([id, titel, text]) => <button key={id} type="button" onClick={() => zumThema(id)}><b>{titel}</b>{text}</button>)}
+                    </div>
+                    <div className="ava-kacheln">
+                      {t.kacheln.map(([id, name]) => <button key={id} type="button" onClick={() => zumThema(id)}>{name}</button>)}
+                    </div>
+                  </>
                 )}
-                {!denkt && <div className="ava-chips">{vorschlaege.map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{thema(id).frage[language]}</button>)}</div>}
+                {!denkt && !amStart && <div className="ava-chips">{vorschlaege.map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{thema(id).frage[language]}</button>)}</div>}
                 <form className="ava-eingabe" onSubmit={e => { e.preventDefault(); fragen(eingabe) }}>
                   <input value={eingabe} onChange={e => setEingabe(e.target.value)} placeholder={t.platzhalter} aria-label={t.platzhalter} maxLength={500} enterKeyHint="send" autoComplete="off" />
                   <button type="submit" aria-label={t.senden}>➜</button>
                 </form>
-                <div className="ava-knoepfe">
-                  {amStart && <button type="button" onClick={() => tour(0)}>{t.knoepfe.tour}</button>}
-                  {REIHE[rolle].filter(id => id !== karte).map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{t.knoepfe[id]}</button>)}
-                </div>
+                {amStart && (
+                  <div className="ava-knoepfe">
+                    <button type="button" onClick={() => tour(0)}>{t.knoepfe.tour}</button>
+                    {['cv', 'kontakt'].map(id => <button key={id} type="button" onClick={() => zumThema(id)}>{t.knoepfe[id]}</button>)}
+                  </div>
+                )}
               </>
             )}
             {ansicht === 'tour' && (
@@ -273,9 +280,9 @@ export default function Avatar() {
             )}
           </div>
         )}
-        <button type="button" className={`ava-figur${beamt ? ' beamt' : ''}`} aria-label={t.oeffnen} aria-expanded={ansicht !== 'zu'} style={{ left: x }}
+        <button type="button" className={`ava-figur${beamt ? ' beamt' : ''}`} aria-label={t.oeffnen} aria-expanded={ansicht !== 'zu'} style={{ left: x, width: breite(), height: hoehe() }}
           onClick={() => ansicht === 'zu' ? chat() : schliessen()}>
-          <Figur geste={jetzt} gesicht={gesicht} seite={pose} />
+          <Figur geste={jetzt} gesicht={gesicht} hoehe={hoehe()} />
         </button>
       </div>
     </>
