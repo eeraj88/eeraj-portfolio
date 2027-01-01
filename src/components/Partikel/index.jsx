@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { streu, wort, gehirn, netz, wolke, kreislauf } from './formen'
+import { streu, wort, gehirn, netz, aura, kreislauf } from './formen'
 
 // Tausende Punkte im Hintergrund, die beim Scrollen Formen bilden.
 // Bereiche mit data-formen="name,hirn" sagen, welche Form wann dran ist. Dazwischen schweben die Punkte frei.
 // Das Umformen rechnet die Grafikkarte, hier wird nur der Scrollstand übergeben.
 const VERTEX = `
 attribute vec3 a, b; attribute vec4 r;
-uniform float mische, zeit, scroll, dpr, hell; uniform vec2 fenster, maus; uniform vec4 lageA, lageB; uniform vec4 artA, artB;
+uniform float mische, zeit, scroll, dpr, hell; uniform vec2 fenster, maus; uniform vec4 lageA, lageB; uniform vec4 artA, artB; uniform float botA, botB;
 varying float vAlpha; varying float vTon;
 vec3 dreh(vec3 p, float w) { float c = cos(w), s = sin(w); return vec3(c*p.x + s*p.z, p.y, c*p.z - s*p.x); }
 vec4 ort(vec3 p, vec4 lage, vec4 art) {
@@ -24,7 +24,11 @@ vec4 ort(vec3 p, vec4 lage, vec4 art) {
 }
 void main() {
   float m = smoothstep(r.z * 0.4, r.z * 0.4 + 0.6, mische);
-  vec4 v = mix(ort(a, lageA, artA), ort(b, lageB, artB), m);
+  vec4 va = ort(a, lageA, artA), vb = ort(b, lageB, artB);
+  vec4 v = mix(va, vb, m);
+  // Jeder Punkt bleibt auf dem Weg zum Avatar hell und verblasst einzeln, kurz bevor er in der Aura ankommt
+  if (botB > 0.5) v.w = mix(va.w, vb.w, smoothstep(0.6, 0.97, m));
+  else if (botA > 0.5) v.w = mix(vb.w, va.w, smoothstep(0.6, 0.97, 1.0 - m));
   float bogen = sin(m * 3.14159);
   v.xy += bogen * (r.xy - 0.5) * min(fenster.x, fenster.y) * 0.55;
   vec2 weg = v.xy - maus; float d = length(weg);
@@ -53,7 +57,7 @@ function starteWebGL(canvas) {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
   gl.useProgram(prog)
   gl.enable(gl.BLEND)
-  const u = Object.fromEntries(['mische', 'zeit', 'scroll', 'dpr', 'hell', 'fenster', 'maus', 'lageA', 'lageB', 'artA', 'artB', 'farbe1', 'farbe2'].map(k => [k, gl.getUniformLocation(prog, k)]))
+  const u = Object.fromEntries(['mische', 'zeit', 'scroll', 'dpr', 'hell', 'fenster', 'maus', 'lageA', 'lageB', 'artA', 'artB', 'botA', 'botB', 'farbe1', 'farbe2'].map(k => [k, gl.getUniformLocation(prog, k)]))
   const puffer = daten => { const p = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, p); gl.bufferData(gl.ARRAY_BUFFER, daten, gl.STATIC_DRAW); return p }
   const binde = (name, p, groesse) => { const o = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, p); gl.enableVertexAttribArray(o); gl.vertexAttribPointer(o, groesse, gl.FLOAT, false, 0, 0) }
   return { gl, u, puffer, binde }
@@ -111,7 +115,11 @@ export default function Partikel({ istDunkel }) {
       // solange der Bereich noch nicht oder nicht mehr steht, wandert die Form mit ihm
       const r = m.el.getBoundingClientRect()
       const versatz = r.top > 0 ? r.top : Math.min(0, r.bottom - hoehe)
-      if (m.form === 'bot') return breite < 700 ? [breite / 2 - 51, 58 - hoehe / 2, 27, 0.3] : [breite / 2 - 60, 76 - hoehe / 2, 36, 0.3]
+      if (m.form === 'bot') {
+        // genau um den Avatar, egal wo er gerade steht. Dort werden die Punkte fast durchsichtig und gehen in sein Leuchten über
+        const f = document.querySelector('.ava-figur')?.getBoundingClientRect()
+        return f ? [f.left + f.width / 2 - breite / 2, hoehe / 2 - f.top - f.height / 2, f.height / 2.13, anzahl > 9000 ? 0.035 : 0.09] : [breite / 2 - 51, 58 - hoehe / 2, 49, 0.05]
+      }
       if (m.form === 'netz') return [0, hoehe * 0.09 - versatz, klein, 0.95]
       if (m.form === 'name') return [0, hoehe * 0.06 - versatz, Math.min(breite * 0.43, 720), 1]
       return [0, hoehe * 0.09 - versatz, klein, 1]
@@ -135,7 +143,7 @@ export default function Partikel({ istDunkel }) {
       worte.forEach((v, el) => { if (el.style.opacity !== String(v)) { el.style.opacity = v; el.style.transform = `translateY(${(1 - v) * 24}px)` } })
 
       const amBot = (B.form === 'bot' ? mische : 0) + (A.form === 'bot' ? 1 - mische : 0)
-      if (sog !== amBot) { sog = amBot; wurzel.style.setProperty('--sog', Math.max(0, amBot * 2 - 1).toFixed(2)) }
+      if (sog !== amBot) { sog = amBot; wurzel.style.setProperty('--sog', (amBot * amBot * (3 - 2 * amBot)).toFixed(2)) }
 
       const f = farben.current, s = ms / 1000
       const dreh = { hirn: Math.sin(s * 0.45) * 0.6, name: Math.sin(s * 0.6) * 0.16, netz: s * 0.35, bot: 0 }
@@ -145,6 +153,7 @@ export default function Partikel({ istDunkel }) {
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform1f(u.mische, mische); gl.uniform1f(u.zeit, s); gl.uniform1f(u.scroll, stand); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.hell, f.hell)
       gl.uniform2f(u.fenster, breite, hoehe); gl.uniform2f(u.maus, maus.x, maus.y)
+      gl.uniform1f(u.botA, A.form === 'bot' ? 1 : 0); gl.uniform1f(u.botB, B.form === 'bot' ? 1 : 0)
       gl.uniform4fv(u.lageA, lage(A)); gl.uniform4fv(u.lageB, lage(B)); gl.uniform4fv(u.artA, art(A)); gl.uniform4fv(u.artB, art(B))
       gl.uniform3fv(u.farbe1, f.farbe1); gl.uniform3fv(u.farbe2, f.farbe2)
       gl.drawArrays(gl.POINTS, 0, anzahl)
@@ -162,7 +171,7 @@ export default function Partikel({ istDunkel }) {
 
     // Formen erst rechnen, wenn die Seite steht
     const spaeter = setTimeout(async () => {
-      for (const [name, mach] of Object.entries({ hirn: gehirn, netz, bot: wolke, kreis: kreislauf })) {
+      for (const [name, mach] of Object.entries({ hirn: gehirn, netz, bot: aura, kreis: kreislauf })) {
         await new Promise(f => setTimeout(f, 60))
         if (aktiv) formen[name] = puffer(mach(anzahl))
       }

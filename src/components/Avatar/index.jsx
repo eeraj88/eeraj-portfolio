@@ -12,8 +12,8 @@ const Roentgen = lazy(() => import('./Roentgen'))
 
 // Am Computer größer als am Handy
 const gross = () => window.innerWidth >= 700
-const hoehe = () => gross() ? 140 : 104
-const breite = () => gross() ? 72 : 54
+const hoehe = () => gross() ? 118 : 104
+const breite = () => gross() ? 62 : 54
 const START = ['aktuell', 'suche', 'hobbys']
 const GESTEN = ['kratzen', 'denker', 'arme', 'uhr', 'strecken', 'tippen', 'kaffee', 'winken']
 const warte = ms => new Promise(r => setTimeout(r, ms))

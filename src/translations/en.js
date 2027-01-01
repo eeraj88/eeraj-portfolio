@@ -36,7 +36,7 @@ export default {
     nowLabel: 'Right now:',
     now: 'Teaching AI automation and building my own projects.',
     highlights: ['B2B Sales', 'AI & Automation', 'Web Development', 'Digital Marketing'],
-    statsLabels: ['Own projects', 'Revenue managed', 'Years in sales'],
+    statsLabels: ['Own projects', 'Revenue responsibility in the double-digit millions', 'Years in sales'],
     statSub: '',
   },
   skills: {

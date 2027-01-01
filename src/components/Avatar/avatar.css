@@ -14,7 +14,7 @@
   transition: left .2s;
 }
 .ava-blase.zu { --w: 230px; padding: 12px 14px; pointer-events: none; }
-@media (min-width: 700px) { .ava-blase { --b: 158px; } }
+@media (min-width: 700px) { .ava-blase { --b: 136px; } }
 @media (max-width: 640px) { .ava-blase:not(.zu) { left: 12px; } }
 .ava-blase button, .ava-blase a { font: inherit; cursor: pointer; color: inherit; }
 .ava-kopf { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }

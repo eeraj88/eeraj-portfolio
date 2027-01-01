@@ -13,7 +13,7 @@ function About() {
 
   const stats = [
     { value: '10+', label: t.about.statsLabels[0] },
-    { value: language === 'de' ? 'Mio.' : '€M', label: t.about.statsLabels[1] },
+    { value: language === 'de' ? 'Mio. €' : '€ M', label: t.about.statsLabels[1] },
     { value: '10+', label: t.about.statsLabels[2] }
   ]
 
@@ -48,7 +48,7 @@ function About() {
             </div>
 
             {/* Stats */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginTop: '8px' }}>
+            <div className="zahlen">
               {stats.map(({ value, label }, i) => (
                 <div
                   key={i}
@@ -165,6 +165,8 @@ function About() {
         }
         .about-now span { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 
+        .zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+        @media (max-width: 640px) { .zahlen { grid-template-columns: 1fr; gap: 10px; } }
         .about-tags {
           display: flex; flex-wrap: wrap; gap: 10px;
           margin: 28px 0 36px;

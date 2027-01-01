@@ -36,7 +36,7 @@ export default {
     nowLabel: 'Aktuell:',
     now: 'Dozent für KI-Automatisierung und Entwicklung eigener Projekte.',
     highlights: ['B2B-Vertrieb', 'KI & Automatisierung', 'Webentwicklung', 'Digitales Marketing'],
-    statsLabels: ['Eigene Projekte', 'Euro Umsatz betreut', 'Jahre Vertrieb'],
+    statsLabels: ['Eigene Projekte', 'Umsatzverantwortung im zweistelligen Millionenbereich', 'Jahre Vertrieb'],
     statSub: '',
   },
   skills: {

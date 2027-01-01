@@ -67,15 +67,12 @@ export const kreislauf = n => ausBild(n, 720, 720, g => {
   }
 }, 0.09)
 
-// Kleine Wolke in der Form des Avatars, zu der die Punkte kurz hinfliegen
-export function wolke(n) {
-  const p = new Float32Array(n * 3)
-  for (let i = 0; i < n; i++) {
-    const w = zufall(0, Math.PI * 2), r = Math.sqrt(Math.random())
-    p.set([Math.cos(w) * r * 0.75, Math.sin(w) * r * 1.7, zufall(-0.05, 0.05)], i * 3)
-  }
-  return p
-}
+// Aura: ein schmaler Saum um den Umriss des Avatars. Figur ist 320 von 400 Pixeln hoch und steht mittig
+export const aura = n => ausBild(n, 300, 400, g => {
+  const figur = () => { g.beginPath(); g.ellipse(150, 103, 47, 65, 0, 0, 7); g.roundRect(78, 168, 144, 116, 34); g.roundRect(104, 262, 92, 98, 8) }
+  g.lineWidth = 34; figur(); g.stroke(); g.fill()
+  g.globalCompositeOperation = 'destination-out'; figur(); g.fill()
+}, 0.02)
 
 // Punkte gleichmäßig auf Linienzügen verteilen
 function aufLinien(linien) {

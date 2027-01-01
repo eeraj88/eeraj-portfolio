@@ -23,7 +23,7 @@ export const texte = {
     ],
     profil: `Eeraj Jan, Schnittstelle zwischen Vertrieb und KI
 
-- Über 10 Jahre B2B-Vertrieb, vor allem Automotive und Motorsport, z. B. Skoda Motorsport
+- Über 10 Jahre B2B-Vertrieb, international, auch im Außendienst, mit erklärungsbedürftigen Produkten
 - Aktuell Dozent für KI-Automatisierung
 - Baut selbst: Voice-to-CRM (Besuchsberichte per Sprache), RAYLEAD (automatische Leadsuche), Hidden Word (Multiplayer-Spiel mit KI, 14 Sprachen)
 - Technik: n8n, Claude, Next.js, TypeScript, Supabase
@@ -57,7 +57,7 @@ Kontakt: ${mail}`,
     ],
     profil: `Eeraj Jan, where sales meets AI
 
-- 10+ years in B2B sales, mostly automotive and motorsport, e.g. Skoda Motorsport
+- 10+ years in B2B sales, international, also in the field, with products that need explaining
 - Currently teaching AI automation
 - Builds his own tools: Voice-to-CRM (spoken visit reports), RAYLEAD (automated lead search), Hidden Word (multiplayer game with AI, 14 languages)
 - Tech: n8n, Claude, Next.js, TypeScript, Supabase
