@@ -50,6 +50,7 @@
 .ava-info button:hover { color: var(--text-0); }
 .ava-kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 16px; }
 .ava-kacheln button { min-height: 40px; padding: 0 12px; text-align: left; font-size: 14px; border: 1px solid var(--cyan-border); border-radius: 10px; background: var(--cyan-bg-soft); }
+.ava-kacheln button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ava-kacheln button:hover { border-color: var(--cyan); }
 .ava-blase :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 

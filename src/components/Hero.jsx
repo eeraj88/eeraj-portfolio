@@ -334,6 +334,15 @@ function Hero() {
                 </button>
               </div>
 
+            {/* Hinweis aufs Spiel */}
+            <div>
+              <a className="hero-spiel" href="https://eeraj-world.vercel.app" target="_blank" rel="noreferrer">
+                <img src="/spiel-klein.webp" alt="" width="72" height="46" />
+                <span><b>{language === 'de' ? 'Neu' : 'New'}</b>{language === 'de' ? 'Mein Portfolio als Spiel' : 'My portfolio as a game'}</span>
+                <i aria-hidden="true">{'\u25ba'}</i>
+              </a>
+            </div>
+
             {/* Availability Badge — appears after typewriter */}
             {heroStage === 2 && (
               <div style={{
@@ -358,7 +367,7 @@ function Hero() {
       </div>
 
       {/* Scroll cue */}
-      <div style={{
+      <div className="hero-scroll" style={{
         position: 'absolute', bottom: '32px', left: '50%', transform: 'translateX(-50%)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
         fontFamily: fontMono, fontSize: '11px', letterSpacing: '0.2em',
@@ -415,6 +424,14 @@ function Hero() {
           60%  { transform: translateX(-1px) skewX(0.5deg); filter: brightness(1)   saturate(1);   opacity: 0.98; }
           100% { transform: translateX(0)    skewX(0deg);   filter: brightness(1)   saturate(1);   opacity: 1; }
         }
+        .hero-spiel { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; padding: 6px 18px 6px 6px; border-radius: 14px; border: 1px solid var(--cyan-border-strong); background: var(--bg-2); color: var(--text-0); font: 500 15px 'Space Grotesk', system-ui, sans-serif; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+        .hero-spiel img { display: block; border-radius: 9px; }
+        .hero-spiel b { margin-right: 10px; padding: 3px 9px; border-radius: 99px; background: var(--cyan); color: var(--bg-0); font-size: 12px; font-weight: 600; }
+        .hero-spiel i { font-style: normal; font-size: 12px; color: var(--cyan); transition: translate .2s; }
+        @media (max-width: 640px) { .hero-spiel { gap: 10px; padding-right: 12px; font-size: 14px; white-space: nowrap; } .hero-spiel i { display: none; } .hero-spiel img { width: 50px; height: 32px; } .hero-spiel b { margin-right: 7px; } .hero-scroll { display: none !important; } }
+        .hero-spiel:hover { border-color: var(--cyan); box-shadow: 0 0 24px var(--cyan-glow); }
+        .hero-spiel:hover i { translate: 4px 0; }
+        .hero-spiel:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
         @media (max-width: 900px) {
           .hero-grid { grid-template-columns: 1fr !important; }
         }

@@ -1,7 +1,6 @@
 import { useRef, useEffect } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import GameTeaser from './components/GameTeaser'
 import About from './components/About'
 import Video from './components/Video'
 import Skills from './components/Skills'
@@ -83,8 +82,6 @@ function AppContent() {
         <div data-quelle="Hero.jsx"><Hero /></div>
 
         <div data-quelle="Buehne.jsx"><Buehne /></div>
-
-        <div data-quelle="GameTeaser.jsx"><GameTeaser /></div>
 
         <div ref={aboutRef} data-quelle="About.jsx">
           <About />
