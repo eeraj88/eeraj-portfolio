@@ -11,12 +11,6 @@ function About() {
   const { language } = useLanguage()
   const t = translations[language]
 
-  const stats = [
-    { value: '10+', label: t.about.statsLabels[0] },
-    { value: language === 'de' ? 'Mio. €' : '€ M', label: t.about.statsLabels[1] },
-    { value: '10+', label: t.about.statsLabels[2] }
-  ]
-
   const highlights = t.about.highlights
 
   return (
@@ -49,7 +43,7 @@ function About() {
 
             {/* Stats */}
             <div className="zahlen">
-              {stats.map(({ value, label }, i) => (
+              {t.about.stats.map(([value, label], i) => (
                 <div
                   key={i}
                   style={{

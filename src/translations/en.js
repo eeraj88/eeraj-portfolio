@@ -1,8 +1,7 @@
 export default {
   hero: {
-    hi: 'HI',
-    ichBin: 'I AM',
-    name: 'EERAJ JAN',
+    hallo: 'Hi, I’m',
+    name: 'Eeraj Jan',
     roles: [
       'Sales & Consulting.',
       'AI Automation.',
@@ -30,13 +29,13 @@ export default {
     subtitle: 'Digital Creative & Frontend Developer',
     intro: 'Passionate developer focused on modern web technologies and AI-driven automation.',
     heading: 'Sales meets Tech.',
-    body1: 'For more than ten years I saw where sales gets stuck, with customers such as Skoda Motorsport. Today I build the solution myself: an automated lead search, or an app that turns spoken visit reports into CRM entries.',
+    body1: 'I come from more than ten years of B2B sales and customer service, and studied graphic design on the side. Digital marketing, web development and UI/UX then led me to AI and automation. That’s my focus today.',
     video: ['Get to', 'know me.', 'Rather listen than read? In this short video I introduce myself in person.'],
     videoTitle: 'Play video: Eeraj introduces himself',
     nowLabel: 'Right now:',
-    now: 'Teaching AI automation and building my own projects.',
-    highlights: ['B2B Sales', 'AI & Automation', 'Web Development', 'Digital Marketing'],
-    statsLabels: ['Own projects', 'Revenue responsibility in the double-digit millions', 'Years in sales'],
+    now: 'Teaching AI automation and building my own apps on the side.',
+    highlights: ['B2B Sales', 'Customer Service', 'Graphic Design', 'Digital Marketing', 'UI/UX', 'AI & Automation'],
+    stats: [['10+', 'Years in B2B sales and customer care'], ['6', 'Own projects online'], ['Lecturer', 'for AI automation']],
     statSub: '',
   },
   skills: {

@@ -14,109 +14,58 @@ function Hero() {
   const { language } = useLanguage()
   const t = translations[language]
 
-  const [heroStage, setHeroStage] = useState(0) // 0=before, 1=typing, 2=done
-  const [line1, setLine1] = useState('')
-  const [line2, setLine2] = useState('')
-  const [line3, setLine3] = useState('')
-  const [currentRole, setCurrentRole] = useState(0)
-  const [roleText, setRoleText] = useState('')
-  const [roleTyping, setRoleTyping] = useState(false)
+  const zeilen = [t.hero.hallo, t.hero.name]
+  const laenge = zeilen[0].length + zeilen[1].length
+  const [getippt, setGetippt] = useState(0) // Buchstaben der Begrüßung, die schon stehen
+  const [rolle, setRolle] = useState(0)
+  const [rollenLaenge, setRollenLaenge] = useState(0)
+  const fertig = getippt >= laenge
   const [showResumeModal, setShowResumeModal] = useState(false)
-  const heroTimers = useRef([])
   const photoBgRef = useRef(null)
 
-  // Typewriter sequence — runs once on mount ([] deps avoids cleanup killing timers)
+  // Begrüßung tippen: leicht ungleichmäßig wie von Hand, kurze Pause nach dem Komma und vor dem Namen
   useEffect(() => {
-    const timers = heroTimers.current
-    const add = (fn, ms) => {
-      const t = setTimeout(fn, ms)
-      timers.push(t)
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (ruhig) { setGetippt(laenge); photoBgRef.current?.classList.add('photo-in'); return }
+    let id, n = 0
+    setGetippt(0); setRollenLaenge(0); setRolle(0)
+    const text = zeilen.join('')
+    const tippe = () => {
+      n++
+      setGetippt(n)
+      if (n === zeilen[0].length) photoBgRef.current?.classList.add('photo-in')
+      if (n >= text.length) { id = setTimeout(() => photoBgRef.current?.classList.add('photo-glitch'), 900); return }
+      const pause = text[n - 1] === ',' ? 320 : n === zeilen[0].length ? 420 : 55 + Math.random() * 55
+      id = setTimeout(tippe, pause)
     }
-    const clearAll = () => {
-      timers.forEach(clearTimeout)
-      heroTimers.current = []
-    }
-
-    setHeroStage(1)
-
-    const typeText = (setter, text, delay, onDone) => {
-      let i = 0
-      const step = () => {
-        if (i <= text.length) {
-          setter(text.slice(0, i) + (i < text.length ? '_' : ''))
-          i++
-          add(step, delay)
-        } else {
-          setter(text)
-          if (onDone) add(onDone, 350)
-        }
-      }
-      step()
-    }
-
-    add(() => {
-      typeText(setLine1, t.hero.hi, 140, () => {
-        add(() => {
-          typeText(setLine2, t.hero.ichBin, 95, () => {
-            if (photoBgRef.current) photoBgRef.current.classList.add('photo-in')
-            add(() => { if (photoBgRef.current) photoBgRef.current.classList.add('photo-glitch') }, 2100)
-            typeText(setLine3, t.hero.name, 95, () => {
-              setHeroStage(2)
-            })
-          })
-        }, 100)
-      })
-    }, 900)
-
-    return clearAll
+    id = setTimeout(tippe, 700)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language])
 
-  // Role typewriter after hero done
+  // Danach die Rollen: tippen, stehen lassen, löschen, nächste
   useEffect(() => {
-    if (heroStage !== 2) return
-    let cancelled = false
-
-    const typeRole = (roleIdx) => {
-      const text = t.hero.roles[roleIdx]
-      let i = 0
-      setRoleText('')
-      setRoleTyping(true)
-
-      const type = () => {
-        if (cancelled) return
-        if (i <= text.length) {
-          setRoleText(text.slice(0, i) + (i < text.length ? '▌' : ''))
-          i++
-          setTimeout(type, 60)
-        } else {
-          setRoleText(text)
-          setRoleTyping(false)
-          // Wait 2.5s then erase
-          setTimeout(() => {
-            if (cancelled) return
-            let j = text.length
-            const erase = () => {
-              if (cancelled) return
-              if (j >= 0) {
-                setRoleText(text.slice(0, j) + (j > 0 ? '▌' : ''))
-                j--
-                setTimeout(erase, 35)
-              } else {
-                const next = (roleIdx + 1) % t.hero.roles.length
-                setCurrentRole(next)
-                setTimeout(() => typeRole(next), 400)
-              }
-            }
-            erase()
-          }, 2500)
-        }
-      }
-      type()
+    if (!fertig) return
+    const rollen = t.hero.roles
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setRollenLaenge(rollen[0].length); return }
+    let id, nr = 0, n = 0, weg = false
+    const schritt = () => {
+      const voll = rollen[nr].length
+      n += weg ? -1 : 1
+      setRollenLaenge(n)
+      let pause = weg ? 28 : 50 + Math.random() * 35
+      if (!weg && n >= voll) { weg = true; pause = 2400 }
+      else if (weg && n <= 0) { weg = false; nr = (nr + 1) % rollen.length; setRolle(nr); pause = 350 }
+      id = setTimeout(schritt, pause)
     }
+    id = setTimeout(schritt, 600)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fertig, language])
 
-    typeRole(currentRole)
-    return () => { cancelled = true }
-  }, [heroStage, language])
+  // Der ganze Text steht von Anfang an unsichtbar da, deshalb springt beim Tippen nichts
+  const strich = <span className="hero-strich" aria-hidden="true" />
+  const getipptesStueck = (text, n, mitStrich) => <>{text.slice(0, n)}{mitStrich && strich}<span style={{ opacity: 0 }}>{text.slice(n)}</span></>
 
   const c = {
     cyan: 'var(--cyan)',
@@ -220,39 +169,31 @@ function Hero() {
           {/* Left */}
           <div>
             {/* Headline */}
-            <h1 style={{
+            <h1 aria-label={zeilen.join(' ')} style={{
               fontFamily: fontDisplay,
-              fontSize: 'clamp(2.5rem, 6.4vw, 5.5rem)',
+              fontSize: 'clamp(2.9rem, 7.4vw, 6.4rem)',
               fontWeight: 600,
-              letterSpacing: '-0.04em',
-              lineHeight: 1.1,
-              margin: '0 0 24px',
+              letterSpacing: '-0.045em',
+              lineHeight: 1.04,
+              margin: '0 0 28px',
               color: 'var(--text-0)',
-              minHeight: '320px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-end',
             }}>
-              <div>{line1 || (heroStage === 0 ? '_' : '')}</div>
-              <div>{line2}</div>
-              <div style={{
-                color: c.cyan,
-                textShadow: `0 0 32px var(--cyan-glow)`,
-              }}>
-                {line3}
-              </div>
+              <span aria-hidden="true" style={{ display: 'block' }}>{getipptesStueck(zeilen[0], getippt, getippt < zeilen[0].length)}</span>
+              <span aria-hidden="true" style={{ display: 'block', color: c.cyan, textShadow: '0 0 32px var(--cyan-glow)' }}>
+                {getipptesStueck(zeilen[1], Math.max(0, getippt - zeilen[0].length), getippt >= zeilen[0].length && !fertig)}
+              </span>
             </h1>
 
             {/* Role */}
             <div style={{
               fontFamily: fontMono,
               fontSize: 'clamp(1rem, 1.6vw, 1.25rem)',
-              color: 'var(--text-1)',
-              marginBottom: '28px',
               minHeight: '1.5em',
+              opacity: fertig ? 1 : 0,
+              transition: 'opacity .3s',
             }}>
               <span style={{ color: c.text3 }}>{t.hero.roleLabel}</span>
-              <span style={{ color: c.cyan }}>{heroStage === 2 ? roleText : ''}</span>
+              <span style={{ color: c.cyan }}>{t.hero.roles[rolle]?.slice(0, rollenLaenge)}{strich}</span>
             </div>
 
             {/* CTA */}
@@ -334,22 +275,12 @@ function Hero() {
                 </button>
               </div>
 
-            {/* Hinweis aufs Spiel */}
-            <div>
-              <a className="hero-spiel" href="https://eeraj-world.vercel.app" target="_blank" rel="noreferrer">
-                <img src="/spiel-klein.webp" alt="" width="72" height="46" />
-                <span><b>{language === 'de' ? 'Neu' : 'New'}</b>{language === 'de' ? 'Mein Portfolio als Spiel' : 'My portfolio as a game'}</span>
-                <i aria-hidden="true">{'\u25ba'}</i>
-              </a>
-            </div>
-
-            {/* Availability Badge — appears after typewriter */}
-            {heroStage === 2 && (
+            {/* Availability Badge */}
               <div style={{
                 display: 'inline-flex', alignItems: 'center', gap: '10px',
                 fontFamily: fontMono, fontSize: '13px', letterSpacing: '0.16em',
-                textTransform: 'uppercase', color: c.cyan, marginTop: '32px',
-                animation: 'badgePulse 2s ease-in-out infinite',
+                textTransform: 'uppercase', color: c.cyan, marginTop: '36px',
+                
               }}>
                 <span style={{
                   width: '8px', height: '8px', borderRadius: '50%',
@@ -360,7 +291,15 @@ function Hero() {
                 }} />
                 {language === 'de' ? 'Offen für neue Aufgaben' : 'Open to new roles'}
               </div>
-            )}
+
+            {/* Hinweis aufs Spiel */}
+            <div>
+              <a className="hero-spiel" href="https://eeraj-world.vercel.app" target="_blank" rel="noreferrer">
+                <img src="/spiel-klein.webp" alt="" width="72" height="46" />
+                <span><b>{language === 'de' ? 'Neu' : 'New'}</b>{language === 'de' ? 'Mein Portfolio als Spiel' : 'My portfolio as a game'}</span>
+                <i aria-hidden="true">{'\u25ba'}</i>
+              </a>
+            </div>
           </div>
 
         </div>
@@ -392,10 +331,6 @@ function Hero() {
           0%, 100% { transform: scaleY(1); opacity: 0.6; }
           50% { transform: scaleY(1.3); opacity: 1; }
         }
-        @keyframes badgePulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.7; }
-        }
         @keyframes badgeDotPulse {
           0%, 100% {
             transform: scale(1);
@@ -424,14 +359,17 @@ function Hero() {
           60%  { transform: translateX(-1px) skewX(0.5deg); filter: brightness(1)   saturate(1);   opacity: 0.98; }
           100% { transform: translateX(0)    skewX(0deg);   filter: brightness(1)   saturate(1);   opacity: 1; }
         }
-        .hero-spiel { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; padding: 6px 18px 6px 6px; border-radius: 14px; border: 1px solid var(--cyan-border-strong); background: var(--bg-2); color: var(--text-0); font: 500 15px 'Space Grotesk', system-ui, sans-serif; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+        .hero-strich { display: inline-block; width: .07em; min-width: 2px; height: .82em; margin: 0 -.07em 0 0; vertical-align: -.06em; background: var(--cyan); box-shadow: 0 0 14px var(--cyan-glow); animation: heroStrich 1s steps(1) infinite; }
+        @keyframes heroStrich { 50% { opacity: 0; } }
+        .hero-spiel { --lila: #c084fc; --lila-weich: rgba(192,132,252,.45); display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 6px 18px 6px 6px; border-radius: 14px; border: 1px solid var(--lila-weich); background: var(--bg-2); color: var(--text-0); font: 500 15px 'Space Grotesk', system-ui, sans-serif; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+        [data-theme="light"] .hero-spiel { --lila: #7e22ce; --lila-weich: rgba(126,34,206,.4); }
         .hero-spiel img { display: block; border-radius: 9px; }
-        .hero-spiel b { margin-right: 10px; padding: 3px 9px; border-radius: 99px; background: var(--cyan); color: var(--bg-0); font-size: 12px; font-weight: 600; }
-        .hero-spiel i { font-style: normal; font-size: 12px; color: var(--cyan); transition: translate .2s; }
+        .hero-spiel b { margin-right: 10px; padding: 3px 9px; border-radius: 99px; background: var(--lila); color: var(--bg-0); font-size: 12px; font-weight: 600; }
+        .hero-spiel i { font-style: normal; font-size: 12px; color: var(--lila); transition: translate .2s; }
         @media (max-width: 640px) { .hero-spiel { gap: 10px; padding-right: 12px; font-size: 14px; white-space: nowrap; } .hero-spiel i { display: none; } .hero-spiel img { width: 50px; height: 32px; } .hero-spiel b { margin-right: 7px; } .hero-scroll { display: none !important; } }
-        .hero-spiel:hover { border-color: var(--cyan); box-shadow: 0 0 24px var(--cyan-glow); }
+        .hero-spiel:hover { border-color: var(--lila); box-shadow: 0 0 24px var(--lila-weich); }
         .hero-spiel:hover i { translate: 4px 0; }
-        .hero-spiel:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .hero-spiel:focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; }
         @media (max-width: 900px) {
           .hero-grid { grid-template-columns: 1fr !important; }
         }

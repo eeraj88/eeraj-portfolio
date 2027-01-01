@@ -1,8 +1,7 @@
 export default {
   hero: {
-    hi: 'HI',
-    ichBin: 'ICH BIN',
-    name: 'EERAJ JAN',
+    hallo: 'Hi, ich bin',
+    name: 'Eeraj Jan',
     roles: [
       'Sales & Consulting.',
       'KI-Automatisierung.',
@@ -30,13 +29,13 @@ export default {
     subtitle: 'Digital Creative & Frontend Developer',
     intro: 'Ich bin leidenschaftlicher Entwickler mit Fokus auf moderne Web-Technologien und KI-gesteuerte Automatisierung.',
     heading: 'Sales trifft Tech.',
-    body1: 'In über zehn Jahren habe ich gesehen, wo es im Vertrieb hakt, unter anderem bei Kunden wie Skoda Motorsport. Heute baue ich die Lösung selbst: eine automatische Leadsuche oder eine App, die Besuchsberichte per Sprache ins CRM schreibt.',
+    body1: 'Hinter mir liegen über zehn Jahre B2B-Vertrieb und Customer Service, nebenher habe ich Grafikdesign studiert. Über Digital Marketing, Webentwicklung und UI/UX bin ich bei KI und Automatisierung gelandet. Das ist heute mein Schwerpunkt.',
     video: ['Lern mich', 'kennen.', 'Lieber zuhören als lesen? In diesem kurzen Video stelle ich mich dir persönlich vor.'],
     videoTitle: 'Video abspielen: Eeraj stellt sich vor',
     nowLabel: 'Aktuell:',
-    now: 'Dozent für KI-Automatisierung und Entwicklung eigener Projekte.',
-    highlights: ['B2B-Vertrieb', 'KI & Automatisierung', 'Webentwicklung', 'Digitales Marketing'],
-    statsLabels: ['Eigene Projekte', 'Umsatzverantwortung im zweistelligen Millionenbereich', 'Jahre Vertrieb'],
+    now: 'Dozent für KI-Automatisierung, nebenher baue ich eigene Apps.',
+    highlights: ['B2B-Vertrieb', 'Customer Service', 'Grafikdesign', 'Digital Marketing', 'UI/UX', 'KI & Automatisierung'],
+    stats: [['10+', 'Jahre B2B-Vertrieb und Kundenbetreuung'], ['6', 'eigene Projekte online'], ['Dozent', 'für KI-Automatisierung']],
     statSub: '',
   },
   skills: {
