@@ -4,9 +4,8 @@ import translationsDe from '../translations/de'
 import translationsEn from '../translations/en'
 
 const translations = { de: translationsDe, en: translationsEn }
-const youtubeVideoId = 'NGS0H2DRKo8'
 
-// Vorstellungsvideo: YouTube wird erst beim Klick geladen
+// Vorstellungsvideo: liegt auf der eigenen Seite und lädt erst beim Klick
 export default function Video() {
   const { language } = useLanguage()
   const t = translations[language].about
@@ -20,13 +19,7 @@ export default function Video() {
         </div>
         <div className="about-video reveal">
           {videoAn ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?autoplay=1&rel=0&playsinline=1`}
-              title={t.videoTitle}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
+            <video src="/vorstellung.mp4" poster="/video-cover.jpg" title={t.videoTitle} controls autoPlay playsInline />
           ) : (
             <button type="button" className="about-play" onClick={() => setVideoAn(true)} aria-label={t.videoTitle}>
               <img src="/video-cover.jpg" alt="" />
@@ -62,7 +55,7 @@ export default function Video() {
           50%      { box-shadow: 0 0 0 1px rgba(34,211,238,0.3), 0 0 36px rgba(34,211,238,0.5),  0 0 80px rgba(34,211,238,0.22), 0 8px 40px rgba(0,0,0,0.6); border-color: rgba(34,211,238,0.75); }
         }
         .about-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .about-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .about-video video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
         .about-play {
           position: relative; display: block; width: 100%; height: 100%;
           padding: 0; border: 0; background: none; cursor: pointer;
