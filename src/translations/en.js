@@ -38,6 +38,7 @@ export default {
     stats: [['10+', 'Years in B2B sales and customer care'], ['6', 'Own projects online'], ['Lecturer', 'for AI automation']],
     statSub: '',
     zertifikate: 'Certificates',
+    ansehen: 'View',
     pruefen: 'Verify',
   },
   skills: {

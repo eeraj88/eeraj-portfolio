@@ -38,6 +38,7 @@ export default {
     stats: [['10+', 'Jahre B2B-Vertrieb und Kundenbetreuung'], ['6', 'eigene Projekte online'], ['Dozent', 'für KI-Automatisierung']],
     statSub: '',
     zertifikate: 'Zertifikate',
+    ansehen: 'Ansehen',
     pruefen: 'Prüfen',
   },
   skills: {

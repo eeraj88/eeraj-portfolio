@@ -105,8 +105,9 @@ function About() {
             <ul className="zert">
               {zertifikate.map(z => {
                 const en = language === 'en'
-                const inhalt = <><b>{(en && z.nameEn) || z.name}</b><small>{(en && z.vonEn) || z.von}{z.link && <em>{t.about.pruefen} ↗</em>}</small></>
-                return <li key={z.name}>{z.link ? <a href={z.link} target="_blank" rel="noreferrer">{inhalt}</a> : <div>{inhalt}</div>}</li>
+                const ziel = z.link || z.bild
+                const inhalt = <><b>{(en && z.nameEn) || z.name}</b><small>{(en && z.vonEn) || z.von}{ziel && <em>{z.link ? t.about.pruefen : t.about.ansehen} ↗</em>}</small></>
+                return <li key={z.name}>{ziel ? <a href={ziel} target="_blank" rel="noreferrer">{inhalt}</a> : <div>{inhalt}</div>}</li>
               })}
             </ul>
           </div>
@@ -172,11 +173,12 @@ function About() {
         .zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
         @media (max-width: 640px) { .zahlen { grid-template-columns: 1fr; gap: 10px; } }
         .zert-titel { margin: 36px 0 14px; font: 600 18px 'Space Grotesk', system-ui, sans-serif; color: var(--text-0); }
-        .zert { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 40px; }
+        .zert { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 16px; }
+        @media (max-width: 960px) { .zert { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); } }
         .zert a, .zert div { display: block; padding-left: 14px; border-left: 2px solid var(--cyan-border-strong); color: inherit; text-decoration: none; }
         .zert b { display: block; font-size: 16px; font-weight: 500; color: var(--text-0); }
         .zert small { display: block; margin-top: 3px; font-size: 14px; color: var(--text-2); }
-        .zert em { margin-left: 10px; font-style: normal; color: var(--cyan); }
+        .zert em { margin-left: 10px; white-space: nowrap; font-style: normal; color: var(--cyan); }
         .zert a { transition: border-color .2s; }
         .zert a:hover { border-color: var(--cyan); }
         .zert a:hover em { text-decoration: underline; text-underline-offset: 3px; }
