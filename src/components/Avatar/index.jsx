@@ -6,14 +6,15 @@ import projekte from '../../data/projects'
 import { zuKarte } from '../../lib/stapel'
 import Figur from './Figur'
 import { DAUER } from './gesten'
+import { DreiKatzen, Spaziergang } from './Katzen'
 import './avatar.css'
 
 const Roentgen = lazy(() => import('./Roentgen'))
 
 // Am Computer größer als am Handy
 const gross = () => window.innerWidth >= 700
-const hoehe = () => gross() ? 118 : 104
-const breite = () => gross() ? 62 : 54
+const hoehe = () => gross() ? 106 : 98
+const breite = () => gross() ? 56 : 51
 const START = ['aktuell', 'suche', 'hobbys']
 const GESTEN = ['kratzen', 'denker', 'arme', 'uhr', 'strecken', 'tippen', 'kaffee', 'winken']
 const warte = ms => new Promise(r => setTimeout(r, ms))
@@ -49,6 +50,7 @@ export default function Avatar() {
   const [licht, setLicht] = useState(null)
   const [stimme, setStimme] = useState(false)
   const [kopiert, setKopiert] = useState(false)
+  const [katzen, setKatzen] = useState(false)
   const nr = useRef(0) // laufende Frage, ältere Antworten werden verworfen
   const kiAus = useRef(false)
   const verlauf = useRef([])
@@ -149,7 +151,7 @@ export default function Avatar() {
 
   const vorher = text => {
     nr.current++
-    setAnsicht('chat'); setFrage(text); setEingabe(''); setKarte(null); setVonKi(false); setDenkt(false); setZiel(null)
+    setAnsicht('chat'); setFrage(text); setEingabe(''); setKarte(null); setVonKi(false); setDenkt(false); setZiel(null); setKatzen(false)
     return nr.current
   }
   const antworte = (txt, weiter, tu) => {
@@ -157,7 +159,7 @@ export default function Avatar() {
     if (tu) mach(tu)
     if (!['projekt', 'kontakt', 'kommentare'].includes(tu?.[0])) beame(heim())
   }
-  const zumThema = id => { const x = thema(id); vorher(x.frage[language]); antworte(x.antwort[language], x.weiter, x.tu) }
+  const zumThema = id => { const x = thema(id); vorher(x.frage[language]); setKatzen(id === 'katzen'); antworte(x.antwort[language], x.weiter, x.tu) }
 
   const fragen = async text => {
     const gefragt = text.trim()
@@ -177,13 +179,14 @@ export default function Avatar() {
           if (meine !== nr.current) return
           verlauf.current = [...verlauf.current, { frage: gefragt, antwort: d.antwort }].slice(-3)
           const tu = d.aktion === 'keine' || (d.aktion === 'projekt' && !d.wert) ? null : [d.aktion, d.wert]
-          setVonKi(true)
+          setVonKi(true); setKatzen(finde(gefragt, language)?.id === 'katzen')
           return antworte(d.antwort, finde(gefragt, language)?.weiter || START, tu)
         }
       } catch { /* weiter ohne KI */ }
       if (meine !== nr.current) return
     }
     const x = finde(gefragt, language)
+    setKatzen(x?.id === 'katzen')
     if (x) antworte(x.antwort[language], x.weiter, x.tu)
     else antworte(t.unbekannt, ['kontakt', 'warum', 'technik'])
   }
@@ -280,6 +283,8 @@ export default function Avatar() {
             )}
           </div>
         )}
+        {katzen && ansicht === 'chat' && <DreiKatzen x={x} />}
+        <Spaziergang frei={ansicht === 'zu'} />
         <button type="button" className={`ava-figur${beamt ? ' beamt' : ''}`} aria-label={t.oeffnen} aria-expanded={ansicht !== 'zu'} style={{ left: x, width: breite(), height: hoehe() }}
           onClick={() => ansicht === 'zu' ? chat() : schliessen()}>
           <Figur geste={jetzt} gesicht={gesicht} hoehe={hoehe()} />
